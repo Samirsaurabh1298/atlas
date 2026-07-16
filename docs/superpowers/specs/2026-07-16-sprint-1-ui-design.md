@@ -1,41 +1,100 @@
-# Atlas Sprint 1 — UI-First Design (Mocked Data)
+# Sprint 001 — Atlas UI-First Build (Mocked Data)
 
-## Goal
+## Objective
 
-Ship the single unforgettable Atlas experience end-to-end at the UI layer: upload a resume, paste a job URL, generate an Opportunity Report. No AI integration, no backend logic — mocked data only. This sprint validates UX and workflow, not AI accuracy.
+Ship the single unforgettable Atlas experience end-to-end at the UI layer: tell Atlas what decision you're trying to make, upload a resume, paste a job URL, receive an Opportunity Analysis. No AI integration, no backend logic — mocked data only.
+
+## Success Metric
+
+Sprint 1 is successful if a beta user can complete the flow — Resume Upload → Job URL → Opportunity Analysis — without asking for help.
+
+The objective is **not** AI accuracy. The objective is validating that users understand the workflow and perceive value in the experience. Every future sprint should define one measurable success criterion the same way.
 
 ## Scope
 
-In scope: homepage, resume upload, job URL input, loading screen, Opportunity Report page, full monorepo project structure.
+- Homepage decision selector: "What decision are you trying to make?" with **Should I apply?** selectable; other decision types visible but disabled/"Coming Soon"
+- Resume upload (PDF only, ≤5MB, inline validation, "Resume Ready" confirmation state)
+- Job URL input (required, valid `https://` URL, any domain)
+- Generate button, disabled until both inputs are valid
+- Multi-stage loading screen ("Analyzing Resume…" → "Understanding Job Requirements…" → "Researching Company…" → "Preparing Recommendation…")
+- Opportunity Analysis page, personalized (company/title from URL, filename from upload), rest mocked
+- Full monorepo project structure, every package/app documented with a README
+- Mobile-first responsive design
+- Accessibility: keyboard navigation, ARIA labels, visible focus states, semantic HTML, color contrast
 
-Out of scope (per product spec): auth, payments, dashboards, email integration, browser extension, analytics, settings, profile, community, notifications, interview/application trackers, career timeline. Also out of scope this sprint: real AI calls, real resume parsing, a live backend.
+## Out of Scope
 
-## 1. Monorepo layout
+**Product-level (permanent, per product spec):** auth, payments, dashboards, email integration, browser extension, analytics, settings, profile, community, notifications, interview/application trackers, career timeline.
 
-npm workspaces (no Turborepo/pnpm — unnecessary overhead for this sprint).
+**Sprint-level (deferred to a later sprint):** real AI calls, real resume parsing, Prisma schema/Supabase connection, Fastify routes, numeric resume match scoring, the other three decision types ("Why was I rejected?", "Should I follow up?", "Should I negotiate?").
+
+## UX
+
+**Homepage — decision selector.** Before the resume/URL form, Atlas asks "What decision are you trying to make?" with a radio-style choice list:
+- ● Should I apply? — enabled, the only functional path this sprint
+- ○ Why was I rejected? — visibly present, disabled, labeled "Coming Soon"
+- ○ Should I follow up? — disabled, "Coming Soon"
+- ○ Should I negotiate? — disabled, "Coming Soon"
+
+This establishes Atlas as a decision engine, not a resume analyzer, from the first screen.
+
+**Resume upload.**
+- Accepts PDF only, max 5MB
+- Errors: "Please upload a PDF resume." / "Resume size must be less than 5 MB."
+- Success state: "✓ Resume Ready" with the filename underneath (not "Resume Uploaded" — reads as confirmation, not a log entry)
+
+**Job URL input.**
+- Required, must be a valid `https://` URL, any domain (LinkedIn, Workday, Greenhouse, Lever, Ashby, direct company career pages, etc.) — no domain allowlist
+- Error: "Please enter a valid job URL."
+
+**Generate button.** Single primary action, disabled until resume upload and job URL both validate.
+
+**Loading screen.** Cycles through four stage messages instead of a static "Generating…": "Analyzing Resume…", "Understanding Job Requirements…", "Researching Company…", "Preparing Recommendation…". Even though the result is mocked, the process should read as active work, not a spinner.
+
+**Opportunity Analysis page** (renamed from "Opportunity Report" — "Report" reads static, "Analysis" reads active). Section order leads with the decision, not the company:
+
+1. Recommendation (✅ Apply / ❌ Skip) + Confidence
+2. Why (reasoning)
+3. Strengths (resume signals that support the recommendation)
+4. Missing Skills
+5. Company & Job Title
+6. Estimated Application Effort
+7. Next Best Action
+
+Match Score is replaced with a qualitative **Overall Fit** tier — Strong Match / Good Match / Moderate Match / Weak Match — rather than a numeric percentage, since a bare "82%" invites "according to what?" with no real scoring behind it yet. Numeric scoring is deferred until there's a real model producing it.
+
+**Visual tone.** Linear/Vercel/Notion/Stripe-calm: generous whitespace, restrained type scale, neutral palette with one accent color reserved for the primary action. No gradients, no glassmorphism, no decorative animation. Every screen has exactly one primary action.
+
+**Mobile-first (mandatory).** Design and build for mobile first, then scale up. Desktop should feel spacious; mobile should feel effortless. All primary interactions (decision selection, file upload, URL entry, Generate, reading the Analysis) must work comfortably with one thumb. Test at standard breakpoints (mobile / tablet / desktop) before calling any component done.
+
+**Accessibility.** Full keyboard navigation, ARIA labels on interactive elements, visible focus states, semantic HTML throughout, WCAG AA color contrast minimum.
+
+## Engineering
+
+**Monorepo layout.** npm workspaces (no Turborepo/pnpm — unnecessary overhead for this sprint), feature-based organization inside `apps/web`, avoiding premature abstraction (skeletons stay skeletons until something needs them).
 
 ```
 atlas/
   apps/
     web/
       src/
-        app/                    # Next.js App Router: page.tsx, report/page.tsx, loading.tsx, layout.tsx
+        app/                    # Next.js App Router: page.tsx, analysis/page.tsx, loading.tsx, layout.tsx
         features/
-          opportunity/
-            components/         # OpportunityReportView, RecommendationBanner, ScoreBadge, NextBestAction
-            hooks/               # useOpportunityReport
-            lib/                 # mock report generator, URL→company/title extraction
+          decision/
+            components/         # DecisionSelector
             types/
+          opportunity/
+            components/         # OpportunityAnalysisView, RecommendationBanner, FitBadge, NextBestAction
+            hooks/               # useOpportunityAnalysis
+            lib/                 # mock analysis generator, URL→company/title extraction
           resume/
             components/          # ResumeUpload
             hooks/                # useResumeUpload
             lib/                  # zod schema: PDF + 5MB validation
-            types/
           job/
             components/           # JobUrlInput
             hooks/
             lib/                   # zod schema: required, valid https URL
-            types/
         shared/                  # app-local cross-feature bits (not generic enough for packages/ui)
       README.md
     api/                          # skeleton only — package.json, tsconfig, placeholder entrypoint
@@ -45,7 +104,9 @@ atlas/
       README.md
     parser/                       # skeleton only — real resume PDF parsing lands in a future sprint
       README.md
-    shared/                       # OpportunityReport contract + Zod schemas shared across web/api boundary
+    shared/
+      src/
+        domain/                  # Opportunity.ts, Company.ts, Recommendation.ts, Job.ts, Resume.ts
       README.md
     ui/                           # shadcn/ui primitives: Button, Card, Input, Label, Spinner
       README.md
@@ -58,60 +119,54 @@ atlas/
 
 Every app/package README covers: Purpose, Responsibilities, What belongs here, What does NOT belong here — the repo should be understandable by a new engineer within 15 minutes.
 
-Principle: avoid premature abstraction. `apps/api` and `packages/parser` are skeletons (compile, no logic) because nothing in this sprint calls them. `packages/ai` gets a real interface (product requirement: AI providers must be interchangeable from day one) but no real provider logic. `packages/config` exists because config duplication across 2 apps + 5 packages is a real, present problem, not a hypothetical one.
+`apps/api` and `packages/parser` are skeletons (compile, no logic) because nothing in this sprint calls them. `packages/ai` gets a real interface (product requirement: AI providers must be interchangeable from day one) but no real provider logic. `packages/config` exists because config duplication across 2 apps + 5 packages is a real, present problem. `packages/shared/src/domain` splits the shared contract into one file per concept (`Opportunity`, `Company`, `Recommendation`, `Job`, `Resume`) instead of one flat types file, so each domain concept can grow independently.
 
-## 2. Data flow
+**Data flow.**
+1. Homepage renders the decision selector, then (once "Should I apply?" is selected) the `ResumeUpload` + `JobUrlInput` + Generate button, as a client component using React Hook Form + Zod.
+2. Generate is disabled until both fields validate.
+3. On submit: client navigates via `router.push` to `/analysis?jobUrl=<encoded>&filename=<encoded>` — no server call needed yet, so no server action / FormData boilerplate for zero real server-side work.
+4. `/analysis` is a server component reading `searchParams`, calling `generateMockOpportunityAnalysis({ jobUrl, resumeFilename })`, which has an artificial delay long enough to play through all four loading stage messages (~2.4–3s).
+5. `loading.tsx` is a **client** component (needed to run the message-cycling timer) shown automatically by the App Router's Suspense boundary while the server component awaits; it cycles the four stage messages on a fixed interval that roughly matches the artificial delay.
+6. Opportunity Analysis renders once resolved, in the section order specified above.
 
-1. Homepage (`apps/web/src/app/page.tsx`) renders a client-side form composed of `ResumeUpload` + `JobUrlInput` + the Generate button.
-2. Form state/validation via React Hook Form + Zod, one schema per field, both live in their feature's `lib/`.
-3. Button is disabled until resume upload validation succeeds AND job URL validation succeeds.
-4. On submit: no server call needed (nothing real to compute yet). Client navigates via `router.push` to `/report?jobUrl=<encoded>&filename=<encoded>`.
-5. `/report` is a server component reading `searchParams`. It calls `generateMockOpportunityReport({ jobUrl, resumeFilename })`, which has an artificial delay (e.g. 1.5s) to simulate report generation.
-6. Next's `loading.tsx` convention shows the loading screen automatically for the duration of that await; no manual spinner state needed.
-7. Report renders once resolved.
-
-Rationale for query params over sessionStorage/server actions: the only things that need to cross the navigation boundary are two strings (job URL, filename) — a server action would add `'use server'` boilerplate and FormData handling for zero real server-side work, and sessionStorage adds client-only state for something the URL already expresses more simply and shareably.
-
-## 3. Components & validation
-
-**ResumeUpload** (`features/resume`)
-- Accepts PDF only, max 5MB
-- Zod schema validates `file.type === 'application/pdf'` and `file.size <= 5 * 1024 * 1024`
-- Errors, shown inline: "Please upload a PDF resume." / "Resume size must be less than 5 MB."
-- On success: shows the uploaded filename, replacing the empty/drop-zone state
-
-**JobUrlInput** (`features/job`)
-- Required, must be a valid `https://` URL
-- Any domain accepted (LinkedIn, Workday, Greenhouse, Lever, Ashby, direct company career pages, etc.) — no domain allowlist
-- Error: "Please enter a valid job URL."
-
-**Generate Opportunity Report button**
-- Single primary action on the homepage
-- Disabled until both fields pass validation
-
-## 4. Visual tone
-
-Linear/Vercel/Notion/Stripe-calm. Generous whitespace, restrained type scale, neutral palette with one accent color reserved for the primary action. No gradients, no glassmorphism, no decorative animation. Every screen has exactly one primary action (Generate on the homepage; the Apply/Skip recommendation is the visual anchor of the report).
-
-## 5. Mock report generation (`apps/web/src/features/opportunity/lib`)
-
-Pure function `generateMockOpportunityReport({ jobUrl, resumeFilename })`:
-- **Company**: parse the URL hostname, strip known subdomain noise (`jobs.`, `careers.`, `search.`, `www.`) and TLD, title-case the remaining label (`oracle.com` → "Oracle", `jobs.apple.com` → "Apple", `search.jobs.barclays.com` → "Barclays"). Falls back to `"this company"` if parsing fails.
+**Mock analysis generation** (`apps/web/src/features/opportunity/lib`), pure function `generateMockOpportunityAnalysis({ jobUrl, resumeFilename })`:
+- **Company**: parse the URL hostname, strip subdomain noise (`jobs.`, `careers.`, `search.`, `www.`) and TLD, title-case the remainder (`oracle.com` → "Oracle", `jobs.apple.com` → "Apple", `search.jobs.barclays.com` → "Barclays"); falls back to `"this company"`.
 - **Job title**: attempt to extract a readable segment from the URL path (e.g. `/jobs/senior-backend-engineer` → "Senior Backend Engineer"); falls back to `"Software Engineer"`.
-- **Resume filename**: echoed as-is from the uploaded file.
-- Everything else (match score, top missing skills, key responsibilities, important technologies, estimated effort, recommendation, confidence, next best action, reasoning) comes from one fixed, realistic mock fixture.
-- Lives in `apps/web` (sprint-specific illusion logic), not `packages/parser` (reserved for real parsing later) — keeps the throwaway mock logic from contaminating the package meant for real implementation.
+- **Resume filename**: echoed as-is from the upload.
+- Everything else (Overall Fit tier, strengths, missing skills, key responsibilities, technologies, effort, recommendation, confidence, next best action, reasoning) comes from one fixed, realistic mock fixture.
+- Lives in `apps/web` (sprint-specific illusion logic), not `packages/parser` (reserved for real parsing later).
 
-## 6. AIProvider skeleton (`packages/ai`)
-
+**AIProvider skeleton** (`packages/ai`):
 ```ts
 interface AIProvider {
-  generateOpportunityReport(input: OpportunityReportInput): Promise<OpportunityReport>
+  generateOpportunityAnalysis(input: OpportunityAnalysisInput): Promise<OpportunityAnalysis>
 }
 ```
+Stub classes `OpenAIProvider`, `ClaudeProvider`, `GeminiProvider`, `GroqProvider` implement the interface and throw `Not implemented`. `OpportunityAnalysisInput`/`OpportunityAnalysis` types live in `packages/shared/src/domain/Opportunity.ts`.
 
-Stub classes `OpenAIProvider`, `ClaudeProvider`, `GeminiProvider`, `GroqProvider` implement the interface and throw `Not implemented`. Establishes the interchangeability shape the product spec requires, without speculative config or plumbing. `OpportunityReportInput`/`OpportunityReport` types live in `packages/shared`, imported by both `packages/ai` and `apps/web`.
+## Deliverables
 
-## Explicitly not built this sprint
+1. Complete project structure (monorepo, all apps/packages, all READMEs)
+2. Homepage UI (decision selector + resume/URL form)
+3. Resume Upload component
+4. Job URL input component
+5. Multi-stage loading screen
+6. Opportunity Analysis page
+7. Mock data (personalized company/title/filename, fixed fixture for the rest)
 
-Real AI calls, real resume parsing, Prisma schema/Supabase connection, Fastify routes, any of the product's out-of-scope list (auth, payments, dashboards, etc.).
+## Acceptance Criteria
+
+- A first-time user can go from homepage to a completed Opportunity Analysis without instruction
+- Only "Should I apply?" is selectable on the decision selector; the other three are visibly present but disabled
+- Resume upload rejects non-PDF and >5MB files with the exact copy specified; success shows "✓ Resume Ready" + filename
+- Job URL rejects anything that isn't a valid `https://` URL with the exact copy specified, accepts any domain
+- Generate is disabled until both inputs are valid
+- Loading screen visibly cycles through all four stage messages before the Analysis appears
+- Analysis page section order matches the spec above; company/job title/filename reflect the actual input; Overall Fit is qualitative, not a numeric score
+- Layout works one-thumb on mobile at standard breakpoints, and feels spacious on desktop
+- Keyboard-only navigation reaches and operates every interactive element; focus states are visible; contrast passes WCAG AA
+- None of the out-of-scope features (auth, payments, dashboards, etc.) are present anywhere in the build
+
+## Future Work
+
+Real AI provider integration, real resume parsing, numeric/model-backed resume match scoring, Prisma schema + Supabase connection, live Fastify API routes, the remaining three decision types ("Why was I rejected?", "Should I follow up?", "Should I negotiate?"), and anything on the permanent out-of-scope list once the product is ready for it.
