@@ -108,7 +108,7 @@ atlas/
       src/
         domain/                  # Opportunity.ts, Company.ts, Recommendation.ts, Job.ts, Resume.ts
       README.md
-    ui/                           # shadcn/ui primitives: Button, Card, Input, Label, Spinner
+    ui/                           # shadcn/ui primitives: Button, Input, Label, Spinner (no Card — nothing this sprint needs one, and your UI philosophy rules out unnecessary cards)
       README.md
     config/                       # shared tsconfig base, ESLint config, Tailwind preset
       README.md
@@ -133,7 +133,7 @@ Every app/package README covers: Purpose, Responsibilities, What belongs here, W
 - **Company**: parse the URL hostname, strip subdomain noise (`jobs.`, `careers.`, `search.`, `www.`) and TLD, title-case the remainder (`oracle.com` → "Oracle", `jobs.apple.com` → "Apple", `search.jobs.barclays.com` → "Barclays"); falls back to `"this company"`.
 - **Job title**: attempt to extract a readable segment from the URL path (e.g. `/jobs/senior-backend-engineer` → "Senior Backend Engineer"); falls back to `"Software Engineer"`.
 - **Resume filename**: echoed as-is from the upload.
-- Everything else (Overall Fit tier, strengths, missing skills, key responsibilities, technologies, effort, recommendation, confidence, next best action, reasoning) comes from one fixed, realistic mock fixture.
+- Everything else (Overall Fit tier, strengths, missing skills, effort, recommendation, confidence, next best action, reasoning) comes from one fixed, realistic mock fixture. Key Responsibilities and Important Technologies (present in the original product brief) are dropped from this sprint's displayed sections — the founder's approved section order above doesn't include them, and carrying fields the UI never renders would be exactly the dead-field premature-abstraction the founder's review warned against. They can return in a later sprint if the founder wants them back.
 - Lives in `apps/web` (sprint-specific illusion logic), not `packages/parser` (reserved for real parsing later).
 
 **AIProvider skeleton** (`packages/ai`):
