@@ -970,7 +970,7 @@ export {}
 - [ ] **Step 5: Commit**
 
 ```bash
-git add packages/parser
+git add packages/parser package-lock.json
 git commit -m "chore: add @atlas/parser skeleton"
 ```
 
@@ -1034,7 +1034,7 @@ export {}
 - [ ] **Step 5: Commit**
 
 ```bash
-git add apps/api
+git add apps/api package-lock.json
 git commit -m "chore: add @atlas/api skeleton"
 ```
 
