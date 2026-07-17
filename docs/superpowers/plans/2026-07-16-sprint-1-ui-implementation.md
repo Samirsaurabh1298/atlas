@@ -80,6 +80,7 @@ atlas/
       package.json
       tsconfig.json
       next.config.mjs
+      .eslintrc.json
       tailwind.config.js
       postcss.config.js
       vitest.config.ts
@@ -1047,6 +1048,7 @@ git commit -m "chore: add @atlas/api skeleton"
 - Create: `apps/web/package.json`
 - Create: `apps/web/tsconfig.json`
 - Create: `apps/web/next.config.mjs`
+- Create: `apps/web/.eslintrc.json`
 - Create: `apps/web/tailwind.config.js`
 - Create: `apps/web/postcss.config.js`
 - Create: `apps/web/vitest.config.ts`
@@ -1088,6 +1090,8 @@ git commit -m "chore: add @atlas/api skeleton"
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.1.0",
     "jest-axe": "^9.0.0",
     "jsdom": "^25.0.1",
     "postcss": "^8.4.49",
@@ -1129,6 +1133,16 @@ const nextConfig = {
 }
 
 export default nextConfig
+```
+
+- [ ] **Step 3b: Create apps/web/.eslintrc.json**
+
+This wires `next lint` to the shared preset from `@atlas/config` created in Task 2, so that package's `eslint-preset.cjs` is actually consumed rather than sitting unused.
+
+```json
+{
+  "extends": "@atlas/config/eslint-preset.cjs"
+}
 ```
 
 - [ ] **Step 4: Create apps/web/tailwind.config.js**
