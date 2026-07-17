@@ -5,3 +5,5 @@ coverage/
 *.log
 .env*.local
 .worktrees/
+next-env.d.ts
+*.tsbuildinfo
