@@ -1,0 +1,5 @@
+export * from "./domain/Company"
+export * from "./domain/Job"
+export * from "./domain/Resume"
+export * from "./domain/Recommendation"
+export * from "./domain/Opportunity"
