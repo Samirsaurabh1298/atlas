@@ -1251,7 +1251,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 - [ ] **Step 10: Install and verify the app boots**
 
 Run: `npm install && npm run dev -w @atlas/web`
-Expected: Next.js dev server starts without error (Ctrl+C to stop after confirming). Visiting `http://localhost:3000` shows a blank white page (no `page.tsx` yet — that's Task 14) without a server error.
+Expected: Next.js dev server starts without error (Ctrl+C to stop after confirming). Visiting `http://localhost:3000` shows a blank white page (no `page.tsx` yet — that's Task 17) without a server error.
 
 - [ ] **Step 11: Commit**
 
