@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { flushSync } from "react-dom"
 import { Spinner } from "@atlas/ui"
 
 const LOADING_STAGES = [
@@ -18,9 +17,7 @@ export default function AnalysisLoading() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      flushSync(() => {
-        setStageIndex((current) => Math.min(current + 1, LOADING_STAGES.length - 1))
-      })
+      setStageIndex((current) => Math.min(current + 1, LOADING_STAGES.length - 1))
     }, STAGE_INTERVAL_MS)
     return () => clearInterval(interval)
   }, [])
