@@ -23,9 +23,14 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
       <label htmlFor={inputId} className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
         Resume
       </label>
+      {/* aria-invalid is a global ARIA state (WAI-ARIA 1.2 section 5.3) valid on any role, even
+          though eslint-plugin-jsx-a11y's role-supports-aria-props data doesn't list it for "button". */}
+      {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props */}
       <div
         role="button"
         tabIndex={0}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
@@ -49,8 +54,9 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           type="file"
           accept="application/pdf"
           className="sr-only"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
+          tabIndex={-1}
+          aria-hidden="true"
+          onClick={(event) => event.stopPropagation()}
           onChange={(event) => handleFiles(event.target.files)}
         />
         {value ? (
