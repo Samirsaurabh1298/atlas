@@ -1,0 +1,50 @@
+import { describe, expect, it, vi, beforeEach } from "vitest"
+import { render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+
+const pushMock = vi.fn()
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: pushMock })
+}))
+
+import HomePage from "./page"
+
+describe("HomePage", () => {
+  beforeEach(() => {
+    pushMock.mockClear()
+  })
+
+  it("renders the title, subtitle, and decision selector", () => {
+    render(<HomePage />)
+    expect(screen.getByRole("heading", { name: "Atlas" })).toBeInTheDocument()
+    expect(screen.getByText("Every career decision deserves evidence.")).toBeInTheDocument()
+    expect(screen.getByRole("radio", { name: /should i apply/i })).toBeChecked()
+  })
+
+  it("keeps Generate disabled until resume and job URL are both valid", async () => {
+    render(<HomePage />)
+    const button = screen.getByRole("button", { name: /generate opportunity analysis/i })
+    expect(button).toBeDisabled()
+
+    const file = new File([new Uint8Array(10)], "resume.pdf", { type: "application/pdf" })
+    await userEvent.upload(screen.getByLabelText(/resume/i, { selector: "input" }), file)
+    await userEvent.type(screen.getByLabelText(/job url/i), "https://jobs.apple.com/jobs/senior-backend-engineer")
+
+    expect(button).toBeEnabled()
+  })
+
+  it("navigates to /analysis with the job URL and filename on submit", async () => {
+    render(<HomePage />)
+    const file = new File([new Uint8Array(10)], "Samir_Saurabh_Resume.pdf", { type: "application/pdf" })
+    await userEvent.upload(screen.getByLabelText(/resume/i, { selector: "input" }), file)
+    await userEvent.type(screen.getByLabelText(/job url/i), "https://jobs.apple.com/jobs/senior-backend-engineer")
+    await userEvent.click(screen.getByRole("button", { name: /generate opportunity analysis/i }))
+
+    expect(pushMock).toHaveBeenCalledTimes(1)
+    const [url] = pushMock.mock.calls[0]
+    expect(url).toContain("/analysis?")
+    expect(url).toContain(encodeURIComponent("https://jobs.apple.com/jobs/senior-backend-engineer"))
+    expect(url).toContain(encodeURIComponent("Samir_Saurabh_Resume.pdf"))
+  })
+})
