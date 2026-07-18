@@ -300,6 +300,7 @@ module.exports = {
 ```js
 module.exports = {
   extends: ["next/core-web-vitals"],
+  plugins: ["@typescript-eslint"],
   rules: {
     "@typescript-eslint/no-unused-vars": "warn"
   }
@@ -1089,6 +1090,8 @@ git commit -m "chore: add @atlas/api skeleton"
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "@types/jest-axe": "^3.5.9",
+    "@types/node": "^20.17.6",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.1.0",
@@ -1137,11 +1140,11 @@ export default nextConfig
 
 - [ ] **Step 3b: Create apps/web/.eslintrc.json**
 
-This wires `next lint` to the shared preset from `@atlas/config` created in Task 2, so that package's `eslint-preset.cjs` is actually consumed rather than sitting unused.
+This wires `next lint` to the shared preset from `@atlas/config` created in Task 2, so that package's `eslint-preset.cjs` is actually consumed rather than sitting unused. Use a relative path, not the `@atlas/config/...` package specifier — ESLint 8's legacy `.eslintrc` config loader only resolves `extends` values that are relative/absolute paths or `eslint-config-*`-named packages, not arbitrary scoped-package subpaths (confirmed the package-specifier form fails with "Failed to load config").
 
 ```json
 {
-  "extends": "@atlas/config/eslint-preset.cjs"
+  "extends": "../../packages/config/eslint-preset.cjs"
 }
 ```
 
