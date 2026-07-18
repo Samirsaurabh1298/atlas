@@ -22,4 +22,12 @@ describe("jobUrlSchema", () => {
     const result = jobUrlSchema.safeParse("not a url")
     expect(result.success).toBe(false)
   })
+
+  it("trims incidental whitespace before validating", () => {
+    const result = jobUrlSchema.safeParse("  https://jobs.apple.com/jobs/senior-backend-engineer  ")
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data).toBe("https://jobs.apple.com/jobs/senior-backend-engineer")
+    }
+  })
 })

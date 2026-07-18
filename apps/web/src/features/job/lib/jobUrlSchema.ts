@@ -2,6 +2,7 @@ import { z } from "zod"
 
 export const jobUrlSchema = z
   .string()
+  .trim()
   .min(1, { message: "Please enter a valid job URL." })
   .refine((value) => {
     try {
