@@ -1529,21 +1529,26 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
       <label htmlFor={inputId} className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
         Resume
       </label>
-      {/* aria-invalid is a global ARIA state (WAI-ARIA 1.2 section 5.3) valid on any role, even
-          though eslint-plugin-jsx-a11y's role-supports-aria-props data doesn't list it for "button". */}
-      {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props */}
+      {/*
+        The dropzone itself carries no interactive role: the real interactive control is the
+        native file input below it. Giving this wrapper `role="button"` + `tabIndex` would nest
+        one interactive control inside another (axe-core's `nested-interactive` rule), which
+        assistive tech can't operate reliably. Clicking/dragging onto the wrapper still works
+        because it forwards to the (visually hidden but focusable) input.
+
+        No custom onKeyDown is needed: the input is a normal (not tabIndex={-1}, not
+        aria-hidden) focusable element, so Tab reaches it directly and every evergreen browser
+        already opens the file picker on Enter/Space when a native <input type="file"> has
+        focus. Don't reintroduce a wrapper button/keydown handler to "fix" this.
+
+        The error state is deliberately split: the visible red border lives on this div (the
+        thing a sighted user actually sees), while aria-invalid/aria-describedby live on the
+        input (the thing assistive tech actually focuses). Don't collapse them onto one element
+        — this file has already had two contradicting accessibility fixes; this is the settled
+        answer.
+      */}
       <div
-        role="button"
-        tabIndex={0}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : undefined}
         onClick={() => inputRef.current?.click()}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault()
-            inputRef.current?.click()
-          }
-        }}
         onDragOver={(event) => event.preventDefault()}
         onDrop={(event) => {
           event.preventDefault()
@@ -1560,8 +1565,8 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           type="file"
           accept="application/pdf"
           className="sr-only"
-          tabIndex={-1}
-          aria-hidden="true"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
           onClick={(event) => event.stopPropagation()}
           onChange={(event) => handleFiles(event.target.files)}
         />
@@ -1585,7 +1590,7 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
 }
 ```
 
-The `<input>` carries `tabIndex={-1}` + `aria-hidden="true"` and stops its own click from bubbling — the outer `div` is the single interactive control assistive tech sees (nesting a real, tabbable, non-hidden `<input>` inside a `role="button"` div creates duplicate tab stops and leaves `aria-invalid`/`aria-describedby` on the wrong element, since the div — not the input — is what's actually focused and activated).
+**Revision history on this component's accessibility markup (read before touching it again):** the first version (Task 11) nested a real `<input>` inside a `role="button"` div with `aria-invalid`/`aria-describedby` on the div. That was itself revised (still Task 11) to add `tabIndex={-1}`/`aria-hidden` to the input so the div became the sole interactive control. Task 20's automated `jest-axe` check caught that THIS was still a `nested-interactive` violation — hiding the input from the accessibility tree doesn't make axe stop treating it as nested interactive markup. The version above is the final, axe-clean answer: the div has no role/tabIndex at all (pure decorative click/drag target), and the native, normally-focusable input is the one and only interactive control, carrying its own `aria-invalid`/`aria-describedby`.
 
 - [ ] **Step 4: Run the test to verify it passes**
 
