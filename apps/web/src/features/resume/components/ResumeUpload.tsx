@@ -29,6 +29,17 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
         one interactive control inside another (axe-core's `nested-interactive` rule), which
         assistive tech can't operate reliably. Clicking/dragging onto the wrapper still works
         because it forwards to the (visually hidden but focusable) input.
+
+        No custom onKeyDown is needed: the input is a normal (not tabIndex={-1}, not
+        aria-hidden) focusable element, so Tab reaches it directly and every evergreen browser
+        already opens the file picker on Enter/Space when a native <input type="file"> has
+        focus. Don't reintroduce a wrapper button/keydown handler to "fix" this.
+
+        The error state is deliberately split: the visible red border lives on this div (the
+        thing a sighted user actually sees), while aria-invalid/aria-describedby live on the
+        input (the thing assistive tech actually focuses). Don't collapse them onto one element
+        — this file has already had two contradicting accessibility fixes; this is the settled
+        answer.
       */}
       <div
         onClick={() => inputRef.current?.click()}
