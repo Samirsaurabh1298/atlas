@@ -1636,6 +1636,14 @@ describe("jobUrlSchema", () => {
     const result = jobUrlSchema.safeParse("not a url")
     expect(result.success).toBe(false)
   })
+
+  it("trims incidental whitespace before validating", () => {
+    const result = jobUrlSchema.safeParse("  https://jobs.apple.com/jobs/senior-backend-engineer  ")
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data).toBe("https://jobs.apple.com/jobs/senior-backend-engineer")
+    }
+  })
 })
 ```
 
@@ -1651,6 +1659,7 @@ import { z } from "zod"
 
 export const jobUrlSchema = z
   .string()
+  .trim()
   .min(1, { message: "Please enter a valid job URL." })
   .refine((value) => {
     try {
@@ -1661,10 +1670,12 @@ export const jobUrlSchema = z
   }, { message: "Please enter a valid job URL." })
 ```
 
+`.trim()` runs before the length/URL checks so incidental whitespace never reaches downstream consumers (e.g. the URL-parsing mock logic in Task 15) — an all-whitespace string trims to `""` and correctly fails `.min(1)`.
+
 - [ ] **Step 4: Run the test to verify it passes**
 
 Run: `npm run test -w @atlas/web -- jobUrlSchema.test.ts`
-Expected: PASS (4 tests)
+Expected: PASS (5 tests)
 
 - [ ] **Step 5: Write the failing component test**
 
