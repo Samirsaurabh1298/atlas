@@ -1118,6 +1118,7 @@ git commit -m "chore: add @atlas/api skeleton"
     "incremental": true,
     "allowJs": true,
     "plugins": [{ "name": "next" }],
+    "types": ["vitest/globals"],
     "paths": {
       "@/*": ["./src/*"]
     }
@@ -1126,6 +1127,8 @@ git commit -m "chore: add @atlas/api skeleton"
   "exclude": ["node_modules"]
 }
 ```
+
+`"types": ["vitest/globals"]` is required because `vitest.config.ts` sets `test.globals: true` — without it, TypeScript resolves `describe`/`it`/`expect` via `@types/jest` (pulled in transitively by `@types/jest-axe`) instead of Vitest's own types, and `vi` (Vitest-only, no Jest equivalent) fails to resolve at all.
 
 - [ ] **Step 3: Create apps/web/next.config.mjs**
 
