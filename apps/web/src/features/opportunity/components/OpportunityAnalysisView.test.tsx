@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { render, screen } from "@testing-library/react"
+import { axe } from "jest-axe"
 import { OpportunityAnalysisView } from "./OpportunityAnalysisView"
 import type { OpportunityAnalysis } from "@atlas/shared"
 
@@ -40,5 +41,11 @@ describe("OpportunityAnalysisView", () => {
     render(<OpportunityAnalysisView analysis={analysis} />)
     expect(screen.getByText("Strong Match")).toBeInTheDocument()
     expect(screen.queryByText(/%/)).not.toBeInTheDocument()
+  })
+
+  it("has no automatically detectable accessibility violations", async () => {
+    const { container } = render(<OpportunityAnalysisView analysis={analysis} />)
+    const results = await axe(container)
+    expect(results).toHaveNoViolations()
   })
 })

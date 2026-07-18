@@ -23,21 +23,15 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
       <label htmlFor={inputId} className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
         Resume
       </label>
-      {/* aria-invalid is a global ARIA state (WAI-ARIA 1.2 section 5.3) valid on any role, even
-          though eslint-plugin-jsx-a11y's role-supports-aria-props data doesn't list it for "button". */}
-      {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props */}
+      {/*
+        The dropzone itself carries no interactive role: the real interactive control is the
+        native file input below it. Giving this wrapper `role="button"` + `tabIndex` would nest
+        one interactive control inside another (axe-core's `nested-interactive` rule), which
+        assistive tech can't operate reliably. Clicking/dragging onto the wrapper still works
+        because it forwards to the (visually hidden but focusable) input.
+      */}
       <div
-        role="button"
-        tabIndex={0}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : undefined}
         onClick={() => inputRef.current?.click()}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault()
-            inputRef.current?.click()
-          }
-        }}
         onDragOver={(event) => event.preventDefault()}
         onDrop={(event) => {
           event.preventDefault()
@@ -54,8 +48,8 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           type="file"
           accept="application/pdf"
           className="sr-only"
-          tabIndex={-1}
-          aria-hidden="true"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
           onClick={(event) => event.stopPropagation()}
           onChange={(event) => handleFiles(event.target.files)}
         />

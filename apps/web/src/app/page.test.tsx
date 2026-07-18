@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
+import { axe } from "jest-axe"
 
 const pushMock = vi.fn()
 
@@ -46,5 +47,11 @@ describe("HomePage", () => {
     expect(url).toContain("/analysis?")
     expect(url).toContain(encodeURIComponent("https://jobs.apple.com/jobs/senior-backend-engineer"))
     expect(url).toContain(encodeURIComponent("Samir_Saurabh_Resume.pdf"))
+  })
+
+  it("has no automatically detectable accessibility violations", async () => {
+    const { container } = render(<HomePage />)
+    const results = await axe(container)
+    expect(results).toHaveNoViolations()
   })
 })
