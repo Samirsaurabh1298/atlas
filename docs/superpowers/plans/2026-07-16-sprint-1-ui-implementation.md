@@ -2618,7 +2618,7 @@ git commit -m "feat: add Atlas homepage with decision selector and form"
 
 ```tsx
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { render, screen } from "@testing-library/react"
+import { act, render, screen } from "@testing-library/react"
 import AnalysisLoading from "./loading"
 
 describe("AnalysisLoading", () => {
@@ -2637,21 +2637,31 @@ describe("AnalysisLoading", () => {
 
   it("cycles through all four stage messages over time", () => {
     render(<AnalysisLoading />)
-    vi.advanceTimersByTime(700)
+    act(() => {
+      vi.advanceTimersByTime(700)
+    })
     expect(screen.getByText("Understanding Job Requirements…")).toBeInTheDocument()
-    vi.advanceTimersByTime(700)
+    act(() => {
+      vi.advanceTimersByTime(700)
+    })
     expect(screen.getByText("Researching Company…")).toBeInTheDocument()
-    vi.advanceTimersByTime(700)
+    act(() => {
+      vi.advanceTimersByTime(700)
+    })
     expect(screen.getByText("Preparing Recommendation…")).toBeInTheDocument()
   })
 
   it("stays on the last message rather than wrapping or erroring", () => {
     render(<AnalysisLoading />)
-    vi.advanceTimersByTime(10_000)
+    act(() => {
+      vi.advanceTimersByTime(10_000)
+    })
     expect(screen.getByText("Preparing Recommendation…")).toBeInTheDocument()
   })
 })
 ```
+
+React 19 batches the `setInterval` callback's `setStateIndex(...)` call, so a bare `vi.advanceTimersByTime(...)` doesn't flush it to the DOM before the next assertion runs — wrap each advance in `act(() => {...})` (imported from `@testing-library/react`, not `vitest`). Don't "fix" this by adding `flushSync` to `loading.tsx` instead: that forces a synchronous re-render on every real 700ms tick in production just to satisfy a test-timing artifact, and it doesn't even fully suppress the "not wrapped in act(...)" warning — `act()` on the test side is the complete, standard fix with zero production-code cost.
 
 - [ ] **Step 2: Run the test to verify it fails**
 
