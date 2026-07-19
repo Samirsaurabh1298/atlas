@@ -51,6 +51,10 @@ export async function* runAnalysisPipeline(
       yield { type: "error", code: error.code, message: error.message }
       return
     }
+    // Anything reaching here is a genuine bug or misconfiguration (not a user-facing case in the
+    // AnalysisErrorCode taxonomy) — log the real cause so it's diagnosable, since the client only
+    // ever sees the generic UNKNOWN message below.
+    console.error("Unexpected error in runAnalysisPipeline:", error)
     yield { type: "error", code: "UNKNOWN", message: "Something went wrong. Please try again." }
   }
 }

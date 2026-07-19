@@ -1,11 +1,12 @@
 "use client"
 
+import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { ArrowRight } from "lucide-react"
-import { Button } from "@atlas/ui"
+import { Button, Spinner } from "@atlas/ui"
 import { DecisionSelector } from "@/features/decision/components/DecisionSelector"
 import { ResumeUpload } from "@/features/resume/components/ResumeUpload"
 import { resumeFileSchema } from "@/features/resume/lib/resumeSchema"
@@ -22,6 +23,7 @@ type HomeFormValues = z.infer<typeof homeFormSchema>
 
 export default function HomePage() {
   const router = useRouter()
+  const [isNavigating, setIsNavigating] = useState(false)
 
   const {
     control,
@@ -34,6 +36,7 @@ export default function HomePage() {
   })
 
   function onSubmit(values: HomeFormValues) {
+    setIsNavigating(true)
     setPendingAnalysisRequest({ file: values.resume, jobUrl: values.jobUrl })
     const params = new URLSearchParams({
       jobUrl: values.jobUrl,
@@ -87,9 +90,18 @@ export default function HomePage() {
 
           <div className="border-t border-neutral-200 dark:border-neutral-800" />
 
-          <Button type="submit" disabled={!isValid}>
-            Get My Recommendation
-            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+          <Button type="submit" disabled={!isValid || isNavigating}>
+            {isNavigating ? (
+              <>
+                <Spinner className="mr-2 border-white/40 border-t-white" />
+                Starting Analysis...
+              </>
+            ) : (
+              <>
+                Get My Recommendation
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </>
+            )}
           </Button>
         </form>
       </div>

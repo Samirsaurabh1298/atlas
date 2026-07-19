@@ -65,6 +65,18 @@ describe("HomePage", () => {
     })
   })
 
+  it("shows an immediate pending state on the button after submit, before navigation completes", async () => {
+    render(<HomePage />)
+    const file = new File([new Uint8Array(10)], "resume.pdf", { type: "application/pdf" })
+    await userEvent.upload(screen.getByLabelText(/resume/i, { selector: "input" }), file)
+    await userEvent.type(screen.getByLabelText(/job url/i), "https://jobs.apple.com/jobs/senior-backend-engineer")
+    await userEvent.click(screen.getByRole("button", { name: /get my recommendation/i }))
+
+    const button = screen.getByRole("button", { name: /starting analysis/i })
+    expect(button).toBeInTheDocument()
+    expect(button).toBeDisabled()
+  })
+
   it("has no automatically detectable accessibility violations", async () => {
     const { container } = render(<HomePage />)
     const results = await axe(container)
