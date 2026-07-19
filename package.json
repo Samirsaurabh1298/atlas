@@ -7,12 +7,15 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @atlas/web",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev -w @atlas/api",
+    "dev:web": "npm run dev -w @atlas/web",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"
   },
   "devDependencies": {
+    "concurrently": "^10.0.3",
     "typescript": "^5.7.2"
   }
 }

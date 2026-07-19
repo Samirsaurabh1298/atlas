@@ -2,6 +2,7 @@ import { describe, expect, it, vi, beforeEach } from "vitest"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { axe } from "jest-axe"
+import { getPendingAnalysisRequest } from "@/features/opportunity/lib/pendingAnalysisRequest"
 
 const pushMock = vi.fn()
 
@@ -49,6 +50,19 @@ describe("HomePage", () => {
     expect(url).toContain("/analysis?")
     expect(url).toContain(encodeURIComponent("https://jobs.apple.com/jobs/senior-backend-engineer"))
     expect(url).toContain(encodeURIComponent("Samir_Saurabh_Resume.pdf"))
+  })
+
+  it("stashes the resume file and job URL for the analysis page to pick up", async () => {
+    render(<HomePage />)
+    const file = new File([new Uint8Array(10)], "Samir_Saurabh_Resume.pdf", { type: "application/pdf" })
+    await userEvent.upload(screen.getByLabelText(/resume/i, { selector: "input" }), file)
+    await userEvent.type(screen.getByLabelText(/job url/i), "https://jobs.apple.com/jobs/senior-backend-engineer")
+    await userEvent.click(screen.getByRole("button", { name: /get my recommendation/i }))
+
+    expect(getPendingAnalysisRequest()).toEqual({
+      file,
+      jobUrl: "https://jobs.apple.com/jobs/senior-backend-engineer"
+    })
   })
 
   it("has no automatically detectable accessibility violations", async () => {

@@ -11,6 +11,7 @@ import { ResumeUpload } from "@/features/resume/components/ResumeUpload"
 import { resumeFileSchema } from "@/features/resume/lib/resumeSchema"
 import { JobUrlInput } from "@/features/job/components/JobUrlInput"
 import { jobUrlSchema } from "@/features/job/lib/jobUrlSchema"
+import { setPendingAnalysisRequest } from "@/features/opportunity/lib/pendingAnalysisRequest"
 
 const homeFormSchema = z.object({
   resume: resumeFileSchema,
@@ -33,6 +34,7 @@ export default function HomePage() {
   })
 
   function onSubmit(values: HomeFormValues) {
+    setPendingAnalysisRequest({ file: values.resume, jobUrl: values.jobUrl })
     const params = new URLSearchParams({
       jobUrl: values.jobUrl,
       filename: values.resume.name

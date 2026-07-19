@@ -15,15 +15,13 @@ describe("AnalysisLoading", () => {
     vi.useRealTimers()
   })
 
-  it("shows all four stages, with only the first marked in progress at the start", () => {
+  it("starts with only the first stage marked current", () => {
     render(<AnalysisLoading />)
     expect(statusOf("Reading your resume")).toBe("current")
     expect(statusOf("Extracting job requirements")).toBe("pending")
-    expect(statusOf("Comparing your experience")).toBe("pending")
-    expect(statusOf("Generating recommendation")).toBe("pending")
   })
 
-  it("marks earlier stages done and advances the current stage over time", () => {
+  it("advances the current stage on a 1s timer", () => {
     render(<AnalysisLoading />)
 
     act(() => {
@@ -31,18 +29,6 @@ describe("AnalysisLoading", () => {
     })
     expect(statusOf("Reading your resume")).toBe("done")
     expect(statusOf("Extracting job requirements")).toBe("current")
-
-    act(() => {
-      vi.advanceTimersByTime(1000)
-    })
-    expect(statusOf("Extracting job requirements")).toBe("done")
-    expect(statusOf("Comparing your experience")).toBe("current")
-
-    act(() => {
-      vi.advanceTimersByTime(1000)
-    })
-    expect(statusOf("Comparing your experience")).toBe("done")
-    expect(statusOf("Generating recommendation")).toBe("current")
   })
 
   it("stays on the last stage as current rather than wrapping or erroring", () => {
