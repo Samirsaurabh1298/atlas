@@ -26,7 +26,7 @@ describe("HomePage", () => {
 
   it("keeps Generate disabled until resume and job URL are both valid", async () => {
     render(<HomePage />)
-    const button = screen.getByRole("button", { name: /generate opportunity analysis/i })
+    const button = screen.getByRole("button", { name: /get my recommendation/i })
     expect(button).toBeDisabled()
 
     const file = new File([new Uint8Array(10)], "resume.pdf", { type: "application/pdf" })
@@ -41,7 +41,7 @@ describe("HomePage", () => {
     const file = new File([new Uint8Array(10)], "Samir_Saurabh_Resume.pdf", { type: "application/pdf" })
     await userEvent.upload(screen.getByLabelText(/resume/i, { selector: "input" }), file)
     await userEvent.type(screen.getByLabelText(/job url/i), "https://jobs.apple.com/jobs/senior-backend-engineer")
-    await userEvent.click(screen.getByRole("button", { name: /generate opportunity analysis/i }))
+    await userEvent.click(screen.getByRole("button", { name: /get my recommendation/i }))
 
     expect(pushMock).toHaveBeenCalledTimes(1)
     const [url] = pushMock.mock.calls[0]

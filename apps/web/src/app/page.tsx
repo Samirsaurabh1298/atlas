@@ -70,7 +70,7 @@ export default function HomePage() {
           )}
         />
         <Button type="submit" disabled={!isValid}>
-          Generate Opportunity Analysis
+          Get My Recommendation
         </Button>
       </form>
     </main>
