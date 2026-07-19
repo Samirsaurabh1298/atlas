@@ -50,7 +50,7 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           handleFiles(event.dataTransfer.files)
         }}
         className={cn(
-          "flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-neutral-300 px-4 py-6 text-center text-sm text-neutral-500 transition-colors hover:border-neutral-400 focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2 dark:border-neutral-700",
+          "flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-neutral-300 px-4 py-6 text-center text-sm text-neutral-500 transition-colors hover:border-neutral-500 hover:bg-neutral-50 focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2 dark:border-neutral-700 dark:hover:bg-neutral-900/50",
           error && "border-red-400"
         )}
       >
@@ -76,7 +76,7 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           </>
         ) : (
           <>
-            <Upload className="h-5 w-5 text-neutral-400" aria-hidden="true" />
+            <Upload className="h-6 w-6 text-neutral-400" aria-hidden="true" />
             <p>Drag and drop your resume, or click to browse (PDF, up to 5MB)</p>
           </>
         )}
