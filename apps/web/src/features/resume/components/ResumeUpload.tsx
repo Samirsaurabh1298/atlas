@@ -1,6 +1,7 @@
 "use client"
 
 import { useId, useRef } from "react"
+import { ShieldCheck, Upload } from "lucide-react"
 import { cn } from "@atlas/ui"
 
 interface ResumeUploadProps {
@@ -71,7 +72,10 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
             <span>{value.name}</span>
           </p>
         ) : (
-          <p>Drag and drop your resume, or click to browse (PDF, up to 5MB)</p>
+          <>
+            <Upload className="h-5 w-5 text-neutral-400" aria-hidden="true" />
+            <p>Drag and drop your resume, or click to browse (PDF, up to 5MB)</p>
+          </>
         )}
       </div>
       {error && (
@@ -79,6 +83,10 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           {error}
         </p>
       )}
+      <p className="flex items-center gap-1.5 text-xs text-neutral-400">
+        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+        Used only to generate this analysis — your file isn&apos;t stored.
+      </p>
     </div>
   )
 }
