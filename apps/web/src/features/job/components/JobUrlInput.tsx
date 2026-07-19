@@ -16,10 +16,8 @@ export function JobUrlInput({ value, onChange, error }: JobUrlInputProps) {
   const helperId = `${inputId}-helper`
 
   return (
-    <div className="flex flex-col gap-1.5">
-      {/* Secondary to the resume upload above it: label is hidden and the leading icon plus
-          placeholder carry the meaning, so the two inputs don't read as an equal-weight pair. */}
-      <Label htmlFor={inputId} className="sr-only">
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={inputId} className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
         Job URL
       </Label>
       <div className="relative">
@@ -31,7 +29,7 @@ export function JobUrlInput({ value, onChange, error }: JobUrlInputProps) {
           id={inputId}
           type="url"
           inputMode="url"
-          placeholder="Paste the job posting URL"
+          placeholder="https://company.com/careers/senior-engineer"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           aria-invalid={Boolean(error)}
