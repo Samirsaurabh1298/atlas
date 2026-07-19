@@ -17,16 +17,15 @@ const analysis: OpportunityAnalysis = {
 }
 
 describe("OpportunityAnalysisView", () => {
-  it("renders sections in the founder-specified order: Recommendation, Why, Strengths, Missing Skills, Company, Effort, Next Best Action", () => {
+  it("renders sections in the revised order: Recommendation, Why, Effort, Strengths, Missing Skills, Next Best Action", () => {
     render(<OpportunityAnalysisView analysis={analysis} />)
     const headingTexts = screen.getAllByRole("heading").map((heading) => heading.textContent)
     expect(headingTexts).toEqual([
       "Apply",
-      "Why",
+      "Why We Recommend This",
+      "Estimated Application Effort",
       "Strengths",
       "Missing Skills",
-      "Company & Job Title",
-      "Estimated Application Effort",
       "Next Best Action"
     ])
   })
@@ -37,9 +36,10 @@ describe("OpportunityAnalysisView", () => {
     expect(screen.getByText(/senior backend engineer/i)).toBeInTheDocument()
   })
 
-  it("shows the Overall Fit tier instead of a numeric score", () => {
+  it("shows the Overall Fit tier and Confidence as badges instead of a numeric score", () => {
     render(<OpportunityAnalysisView analysis={analysis} />)
     expect(screen.getByText("Strong Match")).toBeInTheDocument()
+    expect(screen.getByText("High Confidence")).toBeInTheDocument()
     expect(screen.queryByText(/%/)).not.toBeInTheDocument()
   })
 
