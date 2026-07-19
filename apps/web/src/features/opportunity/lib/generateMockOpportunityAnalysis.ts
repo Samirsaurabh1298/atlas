@@ -3,7 +3,9 @@ import { extractCompanyFromUrl } from "./extractCompanyFromUrl"
 import { extractJobTitleFromUrl } from "./extractJobTitleFromUrl"
 import { MOCK_ANALYSIS_FIXTURE } from "./mockAnalysisFixture"
 
-export const MOCK_ANALYSIS_DELAY_MS = 2800
+// Kept in sync with loading.tsx's STAGE_INTERVAL_MS (4 stages x 1000ms) so the last loading
+// message gets a moment to be read before the real content swaps in, instead of being cut off.
+export const MOCK_ANALYSIS_DELAY_MS = 4000
 
 export function generateMockOpportunityAnalysis(input: OpportunityAnalysisInput): OpportunityAnalysis {
   return {

@@ -10,7 +10,7 @@ const LOADING_STAGES = [
   "Preparing Recommendation…"
 ]
 
-const STAGE_INTERVAL_MS = 700
+const STAGE_INTERVAL_MS = 1000
 
 export default function AnalysisLoading() {
   const [stageIndex, setStageIndex] = useState(0)

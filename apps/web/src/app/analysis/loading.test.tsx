@@ -19,15 +19,15 @@ describe("AnalysisLoading", () => {
   it("cycles through all four stage messages over time", () => {
     render(<AnalysisLoading />)
     act(() => {
-      vi.advanceTimersByTime(700)
+      vi.advanceTimersByTime(1000)
     })
     expect(screen.getByText("Understanding Job Requirements…")).toBeInTheDocument()
     act(() => {
-      vi.advanceTimersByTime(700)
+      vi.advanceTimersByTime(1000)
     })
     expect(screen.getByText("Researching Company…")).toBeInTheDocument()
     act(() => {
-      vi.advanceTimersByTime(700)
+      vi.advanceTimersByTime(1000)
     })
     expect(screen.getByText("Preparing Recommendation…")).toBeInTheDocument()
   })
