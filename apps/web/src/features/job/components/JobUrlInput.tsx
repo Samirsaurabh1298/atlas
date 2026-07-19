@@ -1,6 +1,7 @@
 "use client"
 
 import { useId } from "react"
+import { Link } from "lucide-react"
 import { Input, Label } from "@atlas/ui"
 
 interface JobUrlInputProps {
@@ -16,17 +17,26 @@ export function JobUrlInput({ value, onChange, error }: JobUrlInputProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <Label htmlFor={inputId}>Job URL</Label>
-      <Input
-        id={inputId}
-        type="url"
-        inputMode="url"
-        placeholder="https://company.com/careers/senior-engineer"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : helperId}
-      />
+      <Label htmlFor={inputId} className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+        Job URL
+      </Label>
+      <div className="relative">
+        <Link
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+          aria-hidden="true"
+        />
+        <Input
+          id={inputId}
+          type="url"
+          inputMode="url"
+          placeholder="https://company.com/careers/senior-engineer"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : helperId}
+          className="pl-9"
+        />
+      </div>
       {error ? (
         <p id={errorId} role="alert" className="text-sm text-red-600">
           {error}

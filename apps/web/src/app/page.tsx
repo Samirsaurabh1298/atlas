@@ -41,40 +41,49 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-3xl font-semibold tracking-tight">Atlas</h1>
         <p className="text-xl text-neutral-700 dark:text-neutral-300">
           Know whether to apply — before you spend the time.
         </p>
-        <p className="text-base text-neutral-500">
+        <p className="max-w-md text-base text-neutral-500">
           Upload your resume and a job posting. Atlas compares both and gives you a clear Apply or Skip
           recommendation, with the reasoning behind it.
         </p>
       </div>
 
-      <div className="mt-4">
+      {/*
+        A card is normally out of bounds for this product ("no unnecessary cards"), but this one is
+        a deliberate exception: it groups the entire decide -> upload -> submit task into one visible
+        boundary, which is exactly the "clear task boundary" carve-out the card rule allows. Don't
+        add further cards elsewhere on this reasoning alone - this one earns its place because the
+        whole form is a single task; most things aren't.
+      */}
+      <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 dark:border-neutral-800 dark:bg-neutral-900">
         <DecisionSelector onChange={() => {}} />
-      </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
-        <Controller
-          control={control}
-          name="resume"
-          render={({ field }) => (
-            <ResumeUpload value={field.value ?? null} onChange={field.onChange} error={errors.resume?.message} />
-          )}
-        />
-        <Controller
-          control={control}
-          name="jobUrl"
-          render={({ field }) => (
-            <JobUrlInput value={field.value} onChange={field.onChange} error={errors.jobUrl?.message} />
-          )}
-        />
-        <Button type="submit" disabled={!isValid}>
-          Get My Recommendation
-        </Button>
-      </form>
+        <div className="my-6 border-t border-neutral-200 dark:border-neutral-800" />
+
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+          <Controller
+            control={control}
+            name="resume"
+            render={({ field }) => (
+              <ResumeUpload value={field.value ?? null} onChange={field.onChange} error={errors.resume?.message} />
+            )}
+          />
+          <Controller
+            control={control}
+            name="jobUrl"
+            render={({ field }) => (
+              <JobUrlInput value={field.value} onChange={field.onChange} error={errors.jobUrl?.message} />
+            )}
+          />
+          <Button type="submit" disabled={!isValid}>
+            Get My Recommendation
+          </Button>
+        </form>
+      </div>
     </main>
   )
 }

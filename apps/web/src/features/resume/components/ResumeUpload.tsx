@@ -21,8 +21,8 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={inputId} className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-        Resume
+      <label htmlFor={inputId} className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+        Upload Your Resume
       </label>
       {/*
         The dropzone itself carries no interactive role: the real interactive control is the
@@ -50,7 +50,7 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           handleFiles(event.dataTransfer.files)
         }}
         className={cn(
-          "flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-neutral-300 px-4 py-6 text-center text-sm text-neutral-500 transition-colors hover:border-neutral-500 hover:bg-neutral-50 focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2 dark:border-neutral-700 dark:hover:bg-neutral-900/50",
+          "flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-neutral-300 px-4 py-6 text-center text-sm text-neutral-500 transition-colors hover:border-neutral-500 hover:bg-neutral-50 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 dark:border-neutral-700 dark:hover:bg-neutral-900/50",
           error && "border-red-400"
         )}
       >
@@ -67,17 +67,17 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
         />
         {value ? (
           <>
-            <CheckCircle2 className="h-5 w-5 text-green-600" aria-hidden="true" />
+            <CheckCircle2 className="h-6 w-6 text-indigo-600" aria-hidden="true" />
             <p className="text-neutral-900 dark:text-neutral-50">
-              <span className="font-medium">Resume Ready</span>
-              <br />
-              <span>{value.name}</span>
+              <span className="font-medium">{value.name}</span> uploaded{" "}
+              <span className="font-medium text-indigo-600 dark:text-indigo-400">· Replace file</span>
             </p>
           </>
         ) : (
           <>
-            <Upload className="h-6 w-6 text-neutral-400" aria-hidden="true" />
-            <p>Drag and drop your resume, or click to browse (PDF, up to 5MB)</p>
+            <Upload className="h-6 w-6 text-indigo-500" aria-hidden="true" />
+            <p className="font-medium text-indigo-600 dark:text-indigo-400">Drag and drop, or click to upload</p>
+            <p className="text-xs text-neutral-400">PDF, up to 5MB</p>
           </>
         )}
       </div>

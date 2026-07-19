@@ -6,14 +6,16 @@ import { ResumeUpload } from "./ResumeUpload"
 describe("ResumeUpload", () => {
   it("shows the empty prompt when no file is selected", () => {
     render(<ResumeUpload value={null} onChange={vi.fn()} />)
-    expect(screen.getByText(/drag and drop your resume/i)).toBeInTheDocument()
+    expect(screen.getByText(/drag and drop, or click to upload/i)).toBeInTheDocument()
+    expect(screen.getByText(/pdf, up to 5mb/i)).toBeInTheDocument()
   })
 
-  it("shows Resume Ready with the filename once a file is selected", () => {
+  it("shows the filename, an uploaded confirmation, and a replace-file affordance once a file is selected", () => {
     const file = new File([new Uint8Array(10)], "Samir_Saurabh_Resume.pdf", { type: "application/pdf" })
     render(<ResumeUpload value={file} onChange={vi.fn()} />)
-    expect(screen.getByText(/resume ready/i)).toBeInTheDocument()
     expect(screen.getByText("Samir_Saurabh_Resume.pdf")).toBeInTheDocument()
+    expect(screen.getByText(/uploaded/i)).toBeInTheDocument()
+    expect(screen.getByText(/replace file/i)).toBeInTheDocument()
   })
 
   it("shows an inline error with role alert when error is set", () => {
