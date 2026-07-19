@@ -43,7 +43,10 @@ export default function HomePage() {
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold tracking-tight">Atlas</h1>
-        <p className="text-base text-neutral-500">Every career decision deserves evidence.</p>
+        <p className="text-lg text-neutral-700 dark:text-neutral-300">
+          Find out if a job is worth your time — before you apply.
+        </p>
+        <p className="text-sm text-neutral-500">Every career decision deserves evidence.</p>
       </div>
 
       <DecisionSelector onChange={() => {}} />
