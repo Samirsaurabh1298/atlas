@@ -41,7 +41,7 @@ export default function HomePage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6 sm:py-14">
       <div className="flex flex-col items-center gap-3 text-center">
         <h1 className="text-3xl font-semibold tracking-tight">
           Know whether to apply — before you spend the time.
@@ -62,9 +62,9 @@ export default function HomePage() {
       <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 dark:border-neutral-800 dark:bg-neutral-900">
         <DecisionSelector onChange={() => {}} />
 
-        <div className="my-6 border-t border-neutral-200 dark:border-neutral-800" />
+        <div className="my-5 border-t border-neutral-200 dark:border-neutral-800" />
 
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
           <Controller
             control={control}
             name="resume"

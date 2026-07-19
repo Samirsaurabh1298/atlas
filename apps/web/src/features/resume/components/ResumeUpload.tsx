@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useRef } from "react"
-import { CheckCircle2, FileUp, ShieldCheck } from "lucide-react"
+import { CheckCircle2, FileUp, Lock } from "lucide-react"
 import { cn } from "@atlas/ui"
 
 interface ResumeUploadProps {
@@ -50,7 +50,7 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           handleFiles(event.dataTransfer.files)
         }}
         className={cn(
-          "flex min-h-[150px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-neutral-300 px-4 py-8 text-center text-sm transition-colors hover:border-indigo-400 hover:bg-indigo-50/40 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 dark:border-neutral-700 dark:hover:bg-indigo-950/30",
+          "flex min-h-[160px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-neutral-300 px-4 py-7 text-center text-sm transition-colors hover:border-indigo-400 hover:bg-indigo-50/40 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 dark:border-neutral-700 dark:hover:bg-indigo-950/30",
           error && "border-red-400 hover:border-red-400"
         )}
       >
@@ -75,16 +75,16 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
             <span className="font-medium text-indigo-600 dark:text-indigo-400">Replace file</span>
           </p>
         )}
+        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-neutral-400">
+          <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          Used only to generate this analysis — your file isn&apos;t stored.
+        </p>
       </div>
       {error && (
         <p id={errorId} role="alert" className="text-sm text-red-600">
           {error}
         </p>
       )}
-      <p className="flex items-center gap-1.5 text-xs text-neutral-400">
-        <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        Used only to generate this analysis — your file isn&apos;t stored.
-      </p>
     </div>
   )
 }
