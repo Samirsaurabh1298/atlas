@@ -20,6 +20,7 @@ export default async function AnalysisPage({ searchParams }: AnalysisPageProps) 
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
+      <h1 className="sr-only">Opportunity Analysis</h1>
       <OpportunityAnalysisView analysis={analysis} />
     </main>
   )
