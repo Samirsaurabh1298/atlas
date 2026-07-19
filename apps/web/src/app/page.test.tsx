@@ -16,10 +16,11 @@ describe("HomePage", () => {
     pushMock.mockClear()
   })
 
-  it("renders the title, subtitle, and decision selector", () => {
+  it("renders the title, hero copy, and decision selector", () => {
     render(<HomePage />)
     expect(screen.getByRole("heading", { name: "Atlas" })).toBeInTheDocument()
-    expect(screen.getByText("Every career decision deserves evidence.")).toBeInTheDocument()
+    expect(screen.getByText("Know whether to apply — before you spend the time.")).toBeInTheDocument()
+    expect(screen.getByText(/upload your resume and a job posting/i)).toBeInTheDocument()
     expect(screen.getByRole("radio", { name: /should i apply/i })).toBeChecked()
   })
 

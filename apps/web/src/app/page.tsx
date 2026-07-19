@@ -44,9 +44,12 @@ export default function HomePage() {
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold tracking-tight">Atlas</h1>
         <p className="text-lg text-neutral-700 dark:text-neutral-300">
-          Find out if a job is worth your time — before you apply.
+          Know whether to apply — before you spend the time.
         </p>
-        <p className="text-sm text-neutral-500">Every career decision deserves evidence.</p>
+        <p className="text-base text-neutral-500">
+          Upload your resume and a job posting. Atlas compares both and gives you a clear Apply or Skip
+          recommendation, with the reasoning behind it.
+        </p>
       </div>
 
       <DecisionSelector onChange={() => {}} />
