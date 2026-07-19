@@ -170,3 +170,8 @@ Stub classes `OpenAIProvider`, `ClaudeProvider`, `GeminiProvider`, `GroqProvider
 ## Future Work
 
 Real AI provider integration, real resume parsing, numeric/model-backed resume match scoring, Prisma schema + Supabase connection, live Fastify API routes, the remaining three decision types ("Why was I rejected?", "Should I follow up?", "Should I negotiate?"), and anything on the permanent out-of-scope list once the product is ready for it.
+
+**Sprint 1 tech debt, flagged by the final whole-implementation review (not blocking, tracked for whichever sprint touches these next):**
+- `OpportunityAnalysisView`'s four inline report sections repeat the same divider Tailwind classes; worth extracting a shared `ReportSection` wrapper next time this file is touched.
+- The `jobUrl`/`filename` query-param keys are duplicated as string literals in `apps/web/src/app/page.tsx` and `apps/web/src/app/analysis/page.tsx` with no shared type/constant — low risk today, but a rename in one won't be caught by the compiler in the other.
+- `DecisionSelector`'s `onChange` prop is wired to a no-op on the homepage (`() => {}`) since only one decision type exists this sprint. The moment a second decision type ships, `DecisionSelector` needs to become a controlled component (matching `ResumeUpload`/`JobUrlInput`'s pattern) so the homepage form can actually track and submit the selection.
