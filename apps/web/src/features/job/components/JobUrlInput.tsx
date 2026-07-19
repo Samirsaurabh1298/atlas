@@ -12,6 +12,7 @@ interface JobUrlInputProps {
 export function JobUrlInput({ value, onChange, error }: JobUrlInputProps) {
   const inputId = useId()
   const errorId = `${inputId}-error`
+  const helperId = `${inputId}-helper`
 
   return (
     <div className="flex flex-col gap-2">
@@ -24,11 +25,15 @@ export function JobUrlInput({ value, onChange, error }: JobUrlInputProps) {
         value={value}
         onChange={(event) => onChange(event.target.value)}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? errorId : undefined}
+        aria-describedby={error ? errorId : helperId}
       />
-      {error && (
+      {error ? (
         <p id={errorId} role="alert" className="text-sm text-red-600">
           {error}
+        </p>
+      ) : (
+        <p id={helperId} className="text-xs text-neutral-400">
+          Works with LinkedIn, Indeed, Greenhouse, or any company careers page.
         </p>
       )}
     </div>
