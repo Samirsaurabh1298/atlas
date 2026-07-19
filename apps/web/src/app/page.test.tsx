@@ -21,7 +21,7 @@ describe("HomePage", () => {
     expect(
       screen.getByRole("heading", { name: "Know whether to apply — before you spend the time." })
     ).toBeInTheDocument()
-    expect(screen.getByText(/upload your resume and a job posting/i)).toBeInTheDocument()
+    expect(screen.getByText(/paste a job posting, and get a clear/i)).toBeInTheDocument()
     expect(screen.getByRole("radio", { name: /should i apply/i })).toBeChecked()
   })
 

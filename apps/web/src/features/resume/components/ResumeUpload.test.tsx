@@ -6,7 +6,7 @@ import { ResumeUpload } from "./ResumeUpload"
 describe("ResumeUpload", () => {
   it("shows the empty prompt when no file is selected", () => {
     render(<ResumeUpload value={null} onChange={vi.fn()} />)
-    expect(screen.getByText(/drag and drop, or click to upload/i)).toBeInTheDocument()
+    expect(screen.getByText(/upload your resume/i)).toBeInTheDocument()
     expect(screen.getByText(/pdf, up to 5mb/i)).toBeInTheDocument()
   })
 
