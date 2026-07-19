@@ -20,3 +20,7 @@ See `docs/superpowers/specs/` for sprint specs and `docs/superpowers/plans/` for
 npm install
 npm run dev
 ```
+
+## Current status (Sprint 001)
+
+The full mocked-data UI flow is live: decision selector → resume upload → job URL → multi-stage loading → Opportunity Analysis. No AI integration, no backend, no persistence — see `docs/superpowers/specs/2026-07-16-sprint-1-ui-design.md` for what's intentionally deferred.
