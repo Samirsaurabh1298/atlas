@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation"
 import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
+import { ArrowRight } from "lucide-react"
 import { Button } from "@atlas/ui"
 import { DecisionSelector } from "@/features/decision/components/DecisionSelector"
 import { ResumeUpload } from "@/features/resume/components/ResumeUpload"
@@ -80,6 +81,7 @@ export default function HomePage() {
           />
           <Button type="submit" disabled={!isValid}>
             Get My Recommendation
+            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Button>
         </form>
       </div>

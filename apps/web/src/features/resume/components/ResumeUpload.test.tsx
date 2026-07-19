@@ -8,6 +8,7 @@ describe("ResumeUpload", () => {
     render(<ResumeUpload value={null} onChange={vi.fn()} />)
     expect(screen.getByText(/drag and drop, or click to upload/i)).toBeInTheDocument()
     expect(screen.getByText(/pdf, up to 5mb/i)).toBeInTheDocument()
+    expect(screen.queryByText(/uploaded/i)).not.toBeInTheDocument()
   })
 
   it("shows the filename, an uploaded confirmation, and a replace-file affordance once a file is selected", () => {

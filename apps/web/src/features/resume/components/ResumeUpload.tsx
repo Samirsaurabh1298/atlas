@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useRef } from "react"
-import { CheckCircle2, ShieldCheck, Upload } from "lucide-react"
+import { CheckCircle2, FileUp, ShieldCheck } from "lucide-react"
 import { cn } from "@atlas/ui"
 
 interface ResumeUploadProps {
@@ -50,8 +50,8 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           handleFiles(event.dataTransfer.files)
         }}
         className={cn(
-          "flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-neutral-300 px-4 py-6 text-center text-sm text-neutral-500 transition-colors hover:border-neutral-500 hover:bg-neutral-50 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 dark:border-neutral-700 dark:hover:bg-neutral-900/50",
-          error && "border-red-400"
+          "flex min-h-[150px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-neutral-300 px-4 py-8 text-center text-sm transition-colors hover:border-indigo-400 hover:bg-indigo-50/40 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 dark:border-neutral-700 dark:hover:bg-indigo-950/30",
+          error && "border-red-400 hover:border-red-400"
         )}
       >
         <input
@@ -65,20 +65,15 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           onClick={(event) => event.stopPropagation()}
           onChange={(event) => handleFiles(event.target.files)}
         />
-        {value ? (
-          <>
-            <CheckCircle2 className="h-6 w-6 text-indigo-600" aria-hidden="true" />
-            <p className="text-neutral-900 dark:text-neutral-50">
-              <span className="font-medium">{value.name}</span> uploaded{" "}
-              <span className="font-medium text-indigo-600 dark:text-indigo-400">· Replace file</span>
-            </p>
-          </>
-        ) : (
-          <>
-            <Upload className="h-6 w-6 text-indigo-500" aria-hidden="true" />
-            <p className="font-medium text-indigo-600 dark:text-indigo-400">Drag and drop, or click to upload</p>
-            <p className="text-xs text-neutral-400">PDF, up to 5MB</p>
-          </>
+        <FileUp className="h-8 w-8 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+        <p className="font-medium text-indigo-600 dark:text-indigo-400">Drag and drop, or click to upload</p>
+        <p className="text-xs text-neutral-400">PDF, up to 5MB</p>
+        {value && (
+          <p className="mt-1 flex flex-wrap items-center justify-center gap-1.5 text-sm text-neutral-500">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+            <span className="font-medium text-indigo-700 dark:text-indigo-300">{value.name}</span> uploaded ·{" "}
+            <span className="font-medium text-indigo-600 dark:text-indigo-400">Replace file</span>
+          </p>
         )}
       </div>
       {error && (
@@ -87,7 +82,7 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
         </p>
       )}
       <p className="flex items-center gap-1.5 text-xs text-neutral-400">
-        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+        <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         Used only to generate this analysis — your file isn&apos;t stored.
       </p>
     </div>
