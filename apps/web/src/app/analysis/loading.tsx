@@ -1,16 +1,18 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Spinner } from "@atlas/ui"
+import { Circle, CircleCheckBig, LoaderCircle } from "lucide-react"
 
 const LOADING_STAGES = [
-  "Analyzing Resume…",
-  "Understanding Job Requirements…",
-  "Researching Company…",
-  "Preparing Recommendation…"
+  "Analyzing Resume",
+  "Understanding Job Requirements",
+  "Researching Company",
+  "Preparing Recommendation"
 ]
 
 const STAGE_INTERVAL_MS = 1000
+
+type StageStatus = "done" | "current" | "pending"
 
 export default function AnalysisLoading() {
   const [stageIndex, setStageIndex] = useState(0)
@@ -26,10 +28,31 @@ export default function AnalysisLoading() {
     <main
       role="status"
       aria-live="polite"
-      className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center gap-4 px-4 text-center"
+      className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center gap-4 px-4"
     >
-      <Spinner className="h-6 w-6" />
-      <p className="text-base text-neutral-600 dark:text-neutral-400">{LOADING_STAGES[stageIndex]}</p>
+      <ul className="flex flex-col gap-3">
+        {LOADING_STAGES.map((stage, index) => {
+          const status: StageStatus = index < stageIndex ? "done" : index === stageIndex ? "current" : "pending"
+
+          return (
+            <li key={stage} data-status={status} className="flex items-center gap-3 text-base">
+              {status === "done" && (
+                <CircleCheckBig className="h-5 w-5 shrink-0 text-green-600" aria-hidden="true" />
+              )}
+              {status === "current" && (
+                <LoaderCircle className="h-5 w-5 shrink-0 animate-spin text-blue-600" aria-hidden="true" />
+              )}
+              {status === "pending" && <Circle className="h-5 w-5 shrink-0 text-neutral-300" aria-hidden="true" />}
+              <span className={status === "pending" ? "text-neutral-400" : "text-neutral-900 dark:text-neutral-50"}>
+                {stage}
+              </span>
+              {status !== "pending" && (
+                <span className="sr-only">{status === "done" ? "(completed)" : "(in progress)"}</span>
+              )}
+            </li>
+          )
+        })}
+      </ul>
     </main>
   )
 }

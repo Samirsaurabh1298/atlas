@@ -2,6 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { act, render, screen } from "@testing-library/react"
 import AnalysisLoading from "./loading"
 
+function statusOf(label: string) {
+  return screen.getByText(label).closest("li")?.getAttribute("data-status")
+}
+
 describe("AnalysisLoading", () => {
   beforeEach(() => {
     vi.useFakeTimers()
@@ -11,32 +15,41 @@ describe("AnalysisLoading", () => {
     vi.useRealTimers()
   })
 
-  it("starts on the first stage message", () => {
+  it("shows all four stages, with only the first marked in progress at the start", () => {
     render(<AnalysisLoading />)
-    expect(screen.getByText("Analyzing Resume…")).toBeInTheDocument()
+    expect(statusOf("Analyzing Resume")).toBe("current")
+    expect(statusOf("Understanding Job Requirements")).toBe("pending")
+    expect(statusOf("Researching Company")).toBe("pending")
+    expect(statusOf("Preparing Recommendation")).toBe("pending")
   })
 
-  it("cycles through all four stage messages over time", () => {
+  it("marks earlier stages done and advances the current stage over time", () => {
     render(<AnalysisLoading />)
+
     act(() => {
       vi.advanceTimersByTime(1000)
     })
-    expect(screen.getByText("Understanding Job Requirements…")).toBeInTheDocument()
+    expect(statusOf("Analyzing Resume")).toBe("done")
+    expect(statusOf("Understanding Job Requirements")).toBe("current")
+
     act(() => {
       vi.advanceTimersByTime(1000)
     })
-    expect(screen.getByText("Researching Company…")).toBeInTheDocument()
+    expect(statusOf("Understanding Job Requirements")).toBe("done")
+    expect(statusOf("Researching Company")).toBe("current")
+
     act(() => {
       vi.advanceTimersByTime(1000)
     })
-    expect(screen.getByText("Preparing Recommendation…")).toBeInTheDocument()
+    expect(statusOf("Researching Company")).toBe("done")
+    expect(statusOf("Preparing Recommendation")).toBe("current")
   })
 
-  it("stays on the last message rather than wrapping or erroring", () => {
+  it("stays on the last stage as current rather than wrapping or erroring", () => {
     render(<AnalysisLoading />)
     act(() => {
       vi.advanceTimersByTime(10_000)
     })
-    expect(screen.getByText("Preparing Recommendation…")).toBeInTheDocument()
+    expect(statusOf("Preparing Recommendation")).toBe("current")
   })
 })
