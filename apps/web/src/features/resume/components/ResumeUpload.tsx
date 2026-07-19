@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useRef } from "react"
-import { ShieldCheck, Upload } from "lucide-react"
+import { CheckCircle2, ShieldCheck, Upload } from "lucide-react"
 import { cn } from "@atlas/ui"
 
 interface ResumeUploadProps {
@@ -66,11 +66,14 @@ export function ResumeUpload({ value, onChange, error }: ResumeUploadProps) {
           onChange={(event) => handleFiles(event.target.files)}
         />
         {value ? (
-          <p className="text-neutral-900 dark:text-neutral-50">
-            <span className="font-medium">✓ Resume Ready</span>
-            <br />
-            <span>{value.name}</span>
-          </p>
+          <>
+            <CheckCircle2 className="h-5 w-5 text-green-600" aria-hidden="true" />
+            <p className="text-neutral-900 dark:text-neutral-50">
+              <span className="font-medium">Resume Ready</span>
+              <br />
+              <span>{value.name}</span>
+            </p>
+          </>
         ) : (
           <>
             <Upload className="h-5 w-5 text-neutral-400" aria-hidden="true" />
