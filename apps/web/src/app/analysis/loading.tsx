@@ -28,7 +28,7 @@ export default function AnalysisLoading() {
     <main
       role="status"
       aria-live="polite"
-      className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center gap-4 px-4"
+      className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center gap-4 px-4 py-12"
     >
       <ul className="flex flex-col gap-3">
         {LOADING_STAGES.map((stage, index) => {

@@ -40,12 +40,11 @@ export default function HomePage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-3xl font-semibold tracking-tight">Atlas</h1>
-        <p className="text-xl text-neutral-700 dark:text-neutral-300">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
+      <div className="flex flex-col items-center gap-3 text-center">
+        <h1 className="text-3xl font-semibold tracking-tight">
           Know whether to apply — before you spend the time.
-        </p>
+        </h1>
         <p className="max-w-md text-base text-neutral-500">
           Upload your resume and a job posting. Atlas compares both and gives you a clear Apply or Skip
           recommendation, with the reasoning behind it.
