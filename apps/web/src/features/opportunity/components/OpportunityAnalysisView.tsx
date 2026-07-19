@@ -1,5 +1,5 @@
 import type { OpportunityAnalysis } from "@atlas/shared"
-import { TriangleAlert } from "lucide-react"
+import { Clock, TriangleAlert } from "lucide-react"
 import { RecommendationBanner } from "./RecommendationBanner"
 import { NextBestAction } from "./NextBestAction"
 
@@ -29,7 +29,8 @@ export function OpportunityAnalysisView({ analysis }: { analysis: OpportunityAna
         aria-labelledby="effort-heading"
         className="flex flex-col gap-2 border-b border-neutral-200 py-6 dark:border-neutral-800"
       >
-        <h2 id="effort-heading" className="text-lg font-semibold tracking-tight">
+        <h2 id="effort-heading" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+          <Clock className="h-4 w-4 shrink-0 text-neutral-400" aria-hidden="true" />
           Estimated Application Effort
         </h2>
         <p className="text-base text-neutral-900 dark:text-neutral-50">{analysis.estimatedEffort}</p>
