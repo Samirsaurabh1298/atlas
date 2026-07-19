@@ -19,7 +19,7 @@ describe("HomePage", () => {
   it("renders the hero heading, supporting copy, and decision selector", () => {
     render(<HomePage />)
     expect(
-      screen.getByRole("heading", { name: "Know whether to apply — before you spend the time." })
+      screen.getByRole("heading", { name: "Know whether to apply — Before you spend the time." })
     ).toBeInTheDocument()
     expect(screen.getByText(/upload your resume and a job posting/i)).toBeInTheDocument()
     expect(screen.getByRole("radio", { name: /should i apply/i })).toBeChecked()

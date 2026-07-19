@@ -44,7 +44,7 @@ export default function HomePage() {
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6 sm:py-14">
       <div className="flex flex-col items-center gap-3 text-center">
         <h1 className="text-3xl font-semibold tracking-tight">
-          Know whether to apply — before you spend the time.
+          Know whether to apply — Before you spend the time.
         </h1>
         <p className="max-w-md text-base text-neutral-500">
           Upload your resume and a job posting. Atlas compares both and gives you a clear Apply or Skip
@@ -72,6 +72,9 @@ export default function HomePage() {
               <ResumeUpload value={field.value ?? null} onChange={field.onChange} error={errors.resume?.message} />
             )}
           />
+
+          <div className="border-t border-neutral-200 dark:border-neutral-800" />
+
           <Controller
             control={control}
             name="jobUrl"
@@ -79,6 +82,9 @@ export default function HomePage() {
               <JobUrlInput value={field.value} onChange={field.onChange} error={errors.jobUrl?.message} />
             )}
           />
+
+          <div className="border-t border-neutral-200 dark:border-neutral-800" />
+
           <Button type="submit" disabled={!isValid}>
             Get My Recommendation
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />

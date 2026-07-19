@@ -6,8 +6,8 @@ interface DecisionSelectorProps {
 
 export function DecisionSelector({ onChange }: DecisionSelectorProps) {
   return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+    <fieldset className="flex flex-col">
+      <legend className="mb-3 text-xs font-semibold uppercase tracking-wide text-neutral-500">
         Start with one decision
       </legend>
       <div className="flex flex-col gap-2">
