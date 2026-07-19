@@ -21,7 +21,7 @@ describe("OpportunityAnalysisView", () => {
     render(<OpportunityAnalysisView analysis={analysis} />)
     const headingTexts = screen.getAllByRole("heading").map((heading) => heading.textContent)
     expect(headingTexts).toEqual([
-      "✅ Apply",
+      "Apply",
       "Why",
       "Strengths",
       "Missing Skills",
