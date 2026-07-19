@@ -15,7 +15,9 @@ export interface OpportunityAnalysis {
   overallFit: OverallFit
   strengths: string[]
   missingSkills: string[]
-  estimatedEffort: string
+  preparationEffort: string
+  prepTime: string
+  interviewRounds: string
   nextBestAction: string
 }
 

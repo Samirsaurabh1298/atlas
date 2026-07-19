@@ -1,75 +1,42 @@
 import type { OpportunityAnalysis } from "@atlas/shared"
-import { Clock, TriangleAlert } from "lucide-react"
 import { RecommendationBanner } from "./RecommendationBanner"
+import { EffortSummary } from "./EffortSummary"
+import { StrengthsAndGaps } from "./StrengthsAndGaps"
 import { NextBestAction } from "./NextBestAction"
 
 export function OpportunityAnalysisView({ analysis }: { analysis: OpportunityAnalysis }) {
   return (
-    <article className="flex flex-col">
-      <div className="border-b border-neutral-200 pb-6 dark:border-neutral-800">
-        <RecommendationBanner
-          recommendation={analysis.recommendation}
-          company={analysis.company.name}
-          jobTitle={analysis.job.title}
-          overallFit={analysis.overallFit}
-        />
-      </div>
+    <article className="flex flex-col gap-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 dark:border-neutral-800 dark:bg-neutral-900">
+      <RecommendationBanner
+        recommendation={analysis.recommendation}
+        company={analysis.company.name}
+        jobTitle={analysis.job.title}
+        overallFit={analysis.overallFit}
+      />
 
-      <section
-        aria-labelledby="why-heading"
-        className="flex flex-col gap-2 border-b border-neutral-200 py-6 dark:border-neutral-800"
-      >
-        <h2 id="why-heading" className="text-lg font-semibold tracking-tight">
-          Why We Recommend This
-        </h2>
-        <p className="text-base text-neutral-900 dark:text-neutral-50">{analysis.recommendation.reasoning}</p>
-      </section>
+      <p className="mx-auto max-w-lg text-center text-base text-indigo-900 dark:text-indigo-200">
+        {analysis.recommendation.reasoning}
+      </p>
 
-      <section
-        aria-labelledby="effort-heading"
-        className="flex flex-col gap-2 border-b border-neutral-200 py-6 dark:border-neutral-800"
-      >
-        <h2 id="effort-heading" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-          <Clock className="h-4 w-4 shrink-0 text-neutral-400" aria-hidden="true" />
-          Estimated Application Effort
-        </h2>
-        <p className="text-base text-neutral-900 dark:text-neutral-50">{analysis.estimatedEffort}</p>
-      </section>
+      <div className="border-t border-neutral-200 dark:border-neutral-800" />
 
-      <section
-        aria-labelledby="strengths-heading"
-        className="flex flex-col gap-2 border-b border-neutral-200 py-6 dark:border-neutral-800"
-      >
-        <h2 id="strengths-heading" className="text-lg font-semibold tracking-tight">
-          Strengths
-        </h2>
-        <ul className="list-inside list-disc text-base text-neutral-900 dark:text-neutral-50">
-          {analysis.strengths.map((strength) => (
-            <li key={strength}>{strength}</li>
-          ))}
-        </ul>
-      </section>
+      <p className="text-center text-xs text-neutral-400">
+        Recommendation generated from your resume and this job description.
+      </p>
 
-      <section
-        aria-labelledby="missing-skills-heading"
-        className="flex flex-col gap-2 border-b border-neutral-200 py-6 dark:border-neutral-800"
-      >
-        <h2 id="missing-skills-heading" className="text-lg font-semibold tracking-tight">
-          Missing Skills
-        </h2>
-        <ul className="flex flex-col gap-1.5 text-base text-neutral-900 dark:text-neutral-50">
-          {analysis.missingSkills.map((skill) => (
-            <li key={skill} className="flex items-center gap-2">
-              <TriangleAlert className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
-              {skill}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="border-t border-neutral-200 dark:border-neutral-800" />
 
-      <div className="pt-6">
-        <NextBestAction action={analysis.nextBestAction} />
-      </div>
+      <EffortSummary
+        preparationEffort={analysis.preparationEffort}
+        prepTime={analysis.prepTime}
+        interviewRounds={analysis.interviewRounds}
+      />
+
+      <div className="border-t border-neutral-200 dark:border-neutral-800" />
+
+      <StrengthsAndGaps strengths={analysis.strengths} gaps={analysis.missingSkills} />
+
+      <NextBestAction action={analysis.nextBestAction} />
     </article>
   )
 }

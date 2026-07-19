@@ -1,8 +1,13 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { render, screen } from "@testing-library/react"
 import { axe } from "jest-axe"
-import { OpportunityAnalysisView } from "./OpportunityAnalysisView"
 import type { OpportunityAnalysis } from "@atlas/shared"
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() })
+}))
+
+import { OpportunityAnalysisView } from "./OpportunityAnalysisView"
 
 const analysis: OpportunityAnalysis = {
   company: { name: "Apple" },
@@ -12,22 +17,21 @@ const analysis: OpportunityAnalysis = {
   overallFit: "strong",
   strengths: ["Strong backend experience"],
   missingSkills: ["Kubernetes"],
-  estimatedEffort: "About 45 minutes.",
+  preparationEffort: "Low",
+  prepTime: "2-4 Hours",
+  interviewRounds: "Likely 4 Rounds",
   nextBestAction: "Apply directly."
 }
 
 describe("OpportunityAnalysisView", () => {
-  it("renders sections in the revised order: Recommendation, Why, Effort, Strengths, Missing Skills, Next Best Action", () => {
+  it("renders the recommendation, effort summary, strengths/gaps, and next best action sections", () => {
     render(<OpportunityAnalysisView analysis={analysis} />)
     const headingTexts = screen.getAllByRole("heading").map((heading) => heading.textContent)
-    expect(headingTexts).toEqual([
-      "Apply",
-      "Why We Recommend This",
-      "Estimated Application Effort",
-      "Strengths",
-      "Missing Skills",
-      "Next Best Action"
-    ])
+    expect(headingTexts).toEqual(["Apply", "Key Strengths", "Potential Gaps", "Next Best Action"])
+    expect(screen.getByText("Strong technical overlap.")).toBeInTheDocument()
+    expect(screen.getByText("Low")).toBeInTheDocument()
+    expect(screen.getByText("2-4 Hours")).toBeInTheDocument()
+    expect(screen.getByText("Likely 4 Rounds")).toBeInTheDocument()
   })
 
   it("shows the personalized company, job title, and resume filename", () => {
@@ -36,10 +40,10 @@ describe("OpportunityAnalysisView", () => {
     expect(screen.getByText(/senior backend engineer/i)).toBeInTheDocument()
   })
 
-  it("shows the Overall Fit tier and Confidence as badges instead of a numeric score", () => {
+  it("shows the Overall Fit tier and Confidence as a qualitative pill instead of a numeric score", () => {
     render(<OpportunityAnalysisView analysis={analysis} />)
-    expect(screen.getByText("Strong Match")).toBeInTheDocument()
     expect(screen.getByText("High Confidence")).toBeInTheDocument()
+    expect(screen.getByText("Strong Match")).toBeInTheDocument()
     expect(screen.queryByText(/%/)).not.toBeInTheDocument()
   })
 

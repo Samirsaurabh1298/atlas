@@ -1,5 +1,4 @@
 import type { OverallFit } from "@atlas/shared"
-import { Badge } from "@atlas/ui"
 
 const FIT_LABELS: Record<OverallFit, string> = {
   strong: "Strong Match",
@@ -9,5 +8,5 @@ const FIT_LABELS: Record<OverallFit, string> = {
 }
 
 export function FitBadge({ fit }: { fit: OverallFit }) {
-  return <Badge>{FIT_LABELS[fit]}</Badge>
+  return <span>{FIT_LABELS[fit]}</span>
 }

@@ -1,7 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { render, screen } from "@testing-library/react"
-import AnalysisPage from "./page"
 import { MOCK_ANALYSIS_DELAY_MS } from "@/features/opportunity/lib/generateMockOpportunityAnalysis"
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() })
+}))
+
+import AnalysisPage from "./page"
 
 describe("AnalysisPage", () => {
   beforeEach(() => {

@@ -14,6 +14,8 @@ export const MOCK_ANALYSIS_FIXTURE: Omit<OpportunityAnalysis, "company" | "job" 
     "Track record of leading cross-functional technical projects"
   ],
   missingSkills: ["Kubernetes in production", "GraphQL federation"],
-  estimatedEffort: "About 45 minutes: tailor your resume summary and answer 3 application questions.",
+  preparationEffort: "Low",
+  prepTime: "2-4 Hours",
+  interviewRounds: "Likely 4 Rounds",
   nextBestAction: "Customize your resume to highlight distributed systems work, then apply directly."
 }
