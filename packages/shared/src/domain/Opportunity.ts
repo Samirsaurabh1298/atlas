@@ -21,7 +21,8 @@ export interface OpportunityAnalysis {
   nextBestAction: string
 }
 
-export interface OpportunityAnalysisInput {
-  jobUrl: string
-  resumeFilename: string
+export interface OpportunityComparisonInput {
+  resume: Resume
+  job: Job
+  company: Company
 }

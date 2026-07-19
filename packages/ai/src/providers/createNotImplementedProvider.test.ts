@@ -10,7 +10,29 @@ describe("createNotImplementedProvider", () => {
   it("rejects when asked to generate an analysis", async () => {
     const provider = createNotImplementedProvider("Claude")
     await expect(
-      provider.generateOpportunityAnalysis({ jobUrl: "https://example.com", resumeFilename: "resume.pdf" })
+      provider.generateOpportunityAnalysis({
+        resume: {
+          filename: "resume.pdf",
+          rawText: "",
+          name: "",
+          experience: [],
+          skills: [],
+          projects: [],
+          education: [],
+          certifications: []
+        },
+        job: {
+          title: "",
+          url: "https://example.com",
+          responsibilities: [],
+          requiredSkills: [],
+          preferredSkills: [],
+          location: "",
+          employmentType: "",
+          experienceRequired: ""
+        },
+        company: { name: "" }
+      })
     ).rejects.toThrow("Claude provider is not implemented yet.")
   })
 })

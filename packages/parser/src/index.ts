@@ -1,2 +1,3 @@
-// Intentionally empty: real resume PDF parsing lands in a future sprint.
-export {}
+export { parseResumePdf } from "./resume/parseResumePdf"
+export { fetchJobPosting } from "./job/fetchJobPosting"
+export type { JobPageContent, JobProvider } from "./job/JobProvider"

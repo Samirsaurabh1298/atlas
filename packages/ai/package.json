@@ -8,7 +8,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@atlas/shared": "*"
+    "@atlas/shared": "*",
+    "groq-sdk": "^1.3.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "vitest": "^2.1.8"
