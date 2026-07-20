@@ -14,14 +14,19 @@ explanation, or text outside the JSON object. The JSON object must have exactly 
 or mismatch, stated plainly. Sentence 2: the single strongest piece of evidence for that verdict. \
 Sentence 3: the one thing that would most improve the candidate's fit. Example: 'Your React, Next.js, \
 and TypeScript experience aligns well with this role. Your strongest evidence is frontend architecture \
-and performance optimization. Strengthening technical communication and scalability examples would \
-improve your fit even further.'>",
-  "strengths": ["<ONE short line, a concise phrase not a full sentence, under ~80 characters — never \
+and performance optimization. Strengthening technical communication and large-scale system design would \
+improve your overall fit.'>",
+  "strengths": ["<ONE short line citing CONCRETE EVIDENCE from the resume — a duration, a specific \
+project or achievement, a technology actually used in production — never just a bare skill name. \
+E.g. '4+ years of React production experience' or 'Built production Next.js applications', NOT \
+'React Expertise' or 'Next.js'. Under ~80 characters, a concise phrase not a full sentence, never \
 wrap onto a second line's worth of text>", ... ALWAYS exactly 3 items, never fewer — even for \
 a clear mismatch, name the 3 closest transferable qualifications the candidate has, however partial],
-  "gaps": [{"category": "<a short 1-3 word label, e.g. 'Testing' or 'System Design'>", "detail": "<ONE \
-short, direct line explaining the gap, e.g. 'No Cypress experience found.'>"}, ... ALWAYS exactly 3 \
-items, never fewer — even for a clear match, name the 3 areas that would most strengthen the application],
+  "gaps": [{"category": "<a SPECIFIC 1-4 word label naming the precise skill or domain, not a broad \
+umbrella term. E.g. 'End-to-end testing (Cypress)' NOT 'Testing'; 'Large-scale system architecture' \
+NOT 'System Design'>", "detail": "<ONE short, direct line explaining the gap, e.g. 'No Cypress \
+experience found.'>"}, ... ALWAYS exactly 3 items, never fewer — even for a clear match, name the 3 \
+areas that would most strengthen the application],
   "applicationEffort": {
     "level": "<Low | Medium | High>",
     "prepTime": "<e.g. '2-4 Hours'>",

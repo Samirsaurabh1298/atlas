@@ -17,8 +17,13 @@ const SYSTEM_PROMPT = `You extract structured job posting data from raw job page
 JSON object, never wrapped in markdown, never with commentary. The JSON object must have exactly this shape:
 
 {
-  "company": "<employer name, formatted in standard Title Case, e.g. 'Arcana Analytics' — never \
-'ARCANAANALYTICS' or 'arcana analytics', even if the source text is all-caps or has no word spacing>",
+  "company": "<employer name, written the way it is conventionally spelled in ordinary prose — use your \
+own knowledge of the company if you recognize it. Most company names should be natural Title Case \
+(e.g. 'Tesco', 'Arcana Analytics', 'Figma'), NOT ALL CAPS, even if the source page text renders the \
+name in all-caps or with no word spacing for stylistic reasons (e.g. a page showing 'TESCO' or \
+'ARCANAANALYTICS' should still be extracted as 'Tesco' / 'Arcana Analytics'). Only keep a name fully \
+uppercase if it is a genuine acronym/initialism the company itself always writes that way (e.g. 'IBM', \
+'NASA', 'AWS')>",
   "title": "<job title>",
   "responsibilities": ["<responsibility>", ...],
   "requiredSkills": ["<required skill>", ...],
