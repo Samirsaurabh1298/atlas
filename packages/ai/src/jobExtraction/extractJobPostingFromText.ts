@@ -17,7 +17,8 @@ const SYSTEM_PROMPT = `You extract structured job posting data from raw job page
 JSON object, never wrapped in markdown, never with commentary. The JSON object must have exactly this shape:
 
 {
-  "company": "<employer name>",
+  "company": "<employer name, formatted in standard Title Case, e.g. 'Arcana Analytics' — never \
+'ARCANAANALYTICS' or 'arcana analytics', even if the source text is all-caps or has no word spacing>",
   "title": "<job title>",
   "responsibilities": ["<responsibility>", ...],
   "requiredSkills": ["<required skill>", ...],

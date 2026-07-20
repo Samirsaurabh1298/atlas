@@ -21,9 +21,9 @@ describe("NextBestAction", () => {
     expect(screen.getByText("Highlight your leadership experience.")).toBeInTheDocument()
   })
 
-  it("navigates home when Analyze Another Job is clicked", async () => {
+  it("navigates home when Analyze Another Opportunity is clicked", async () => {
     render(<NextBestAction actions={ACTIONS} />)
-    await userEvent.click(screen.getByRole("button", { name: /analyze another job/i }))
+    await userEvent.click(screen.getByRole("button", { name: /analyze another opportunity/i }))
     expect(pushMock).toHaveBeenCalledWith("/")
   })
 })

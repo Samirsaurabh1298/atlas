@@ -27,7 +27,7 @@ export function NextBestAction({ actions }: { actions: string[] }) {
         </ul>
       </div>
       <Button type="button" onClick={() => router.push("/")} className="sm:w-auto">
-        Analyze Another Job
+        Analyze Another Opportunity
         <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
       </Button>
     </section>

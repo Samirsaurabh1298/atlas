@@ -45,7 +45,7 @@ const VALID_RAW_RESPONSE = {
   confidence: 92,
   summary: "Strong technical overlap.",
   strengths: ["Production React experience"],
-  gaps: ["Limited backend systems experience"],
+  gaps: [{ category: "Backend", detail: "Limited backend systems experience" }],
   applicationEffort: { level: "Low", prepTime: "2-4 Hours", interviewRounds: "Likely 4" },
   nextActions: ["Highlight your React migrations before applying."]
 }

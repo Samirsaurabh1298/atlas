@@ -7,6 +7,11 @@ import type { Recommendation } from "./Recommendation"
 export const OverallFitSchema = z.enum(["strong", "good", "moderate", "weak"])
 export type OverallFit = z.infer<typeof OverallFitSchema>
 
+export interface Gap {
+  category: string
+  detail: string
+}
+
 export interface OpportunityAnalysis {
   company: Company
   job: Job
@@ -14,7 +19,7 @@ export interface OpportunityAnalysis {
   recommendation: Recommendation
   overallFit: OverallFit
   strengths: string[]
-  missingSkills: string[]
+  missingSkills: Gap[]
   preparationEffort: string
   prepTime: string
   interviewRounds: string

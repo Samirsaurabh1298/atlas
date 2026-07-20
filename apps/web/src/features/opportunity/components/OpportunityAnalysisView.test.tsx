@@ -34,7 +34,7 @@ const analysis: OpportunityAnalysis = {
   recommendation: { value: "apply", confidence: "high", reasoning: "Strong technical overlap." },
   overallFit: "strong",
   strengths: ["Strong backend experience"],
-  missingSkills: ["Kubernetes"],
+  missingSkills: [{ category: "Kubernetes", detail: "No production Kubernetes experience found." }],
   preparationEffort: "Low",
   prepTime: "2-4 Hours",
   interviewRounds: "Likely 4 Rounds",
