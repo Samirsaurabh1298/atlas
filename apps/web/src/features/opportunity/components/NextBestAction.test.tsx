@@ -10,15 +10,19 @@ vi.mock("next/navigation", () => ({
 
 import { NextBestAction } from "./NextBestAction"
 
+const ACTIONS = ["Request a referral before applying.", "Highlight your leadership experience."]
+
 describe("NextBestAction", () => {
-  it("renders the heading and the action text", () => {
-    render(<NextBestAction action="Request a referral before applying." />)
+  it("renders the heading, the 'Before applying' lead-in, and each action item", () => {
+    render(<NextBestAction actions={ACTIONS} />)
     expect(screen.getByRole("heading", { name: /next best action/i })).toBeInTheDocument()
+    expect(screen.getByText("Before applying:")).toBeInTheDocument()
     expect(screen.getByText("Request a referral before applying.")).toBeInTheDocument()
+    expect(screen.getByText("Highlight your leadership experience.")).toBeInTheDocument()
   })
 
   it("navigates home when Analyze Another Job is clicked", async () => {
-    render(<NextBestAction action="Request a referral before applying." />)
+    render(<NextBestAction actions={ACTIONS} />)
     await userEvent.click(screen.getByRole("button", { name: /analyze another job/i }))
     expect(pushMock).toHaveBeenCalledWith("/")
   })

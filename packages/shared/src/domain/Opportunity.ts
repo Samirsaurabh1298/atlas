@@ -18,7 +18,7 @@ export interface OpportunityAnalysis {
   preparationEffort: string
   prepTime: string
   interviewRounds: string
-  nextBestAction: string
+  nextBestAction: string[]
 }
 
 export interface OpportunityComparisonInput {

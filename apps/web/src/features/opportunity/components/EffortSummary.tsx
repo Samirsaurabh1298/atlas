@@ -1,3 +1,5 @@
+import { Clock, Gauge, Users } from "lucide-react"
+
 interface EffortSummaryProps {
   preparationEffort: string
   prepTime: string
@@ -5,20 +7,23 @@ interface EffortSummaryProps {
 }
 
 export function EffortSummary({ preparationEffort, prepTime, interviewRounds }: EffortSummaryProps) {
-  const stats = [
-    { label: "Preparation Effort", value: preparationEffort },
-    { label: "Prep Time", value: prepTime },
-    { label: "Interview Rounds", value: interviewRounds }
+  const pills = [
+    { Icon: Gauge, text: `${preparationEffort} Effort` },
+    { Icon: Clock, text: prepTime },
+    { Icon: Users, text: interviewRounds }
   ]
 
   return (
-    <dl className="grid grid-cols-3 gap-4">
-      {stats.map((stat) => (
-        <div key={stat.label} className="flex flex-col gap-1">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-indigo-400">{stat.label}</dt>
-          <dd className="text-base font-semibold text-neutral-900 dark:text-neutral-50">{stat.value}</dd>
-        </div>
+    <ul className="flex flex-wrap justify-center gap-3">
+      {pills.map(({ Icon, text }) => (
+        <li
+          key={text}
+          className="flex items-center gap-1.5 rounded-full border border-neutral-200 px-3 py-1.5 text-sm font-medium text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
+        >
+          <Icon className="h-4 w-4 shrink-0 text-indigo-500" aria-hidden="true" />
+          {text}
+        </li>
       ))}
-    </dl>
+    </ul>
   )
 }

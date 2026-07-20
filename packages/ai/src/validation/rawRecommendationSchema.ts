@@ -11,7 +11,7 @@ export const RawRecommendationSchema = z.object({
     prepTime: z.string().min(1),
     interviewRounds: z.string().min(1)
   }),
-  nextAction: z.string().min(1)
+  nextActions: z.array(z.string().min(1)).min(1)
 })
 
 export type RawRecommendation = z.infer<typeof RawRecommendationSchema>

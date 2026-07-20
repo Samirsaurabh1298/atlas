@@ -55,7 +55,7 @@ const FAKE_ANALYSIS = {
   preparationEffort: "Low",
   prepTime: "2-4 Hours",
   interviewRounds: "Likely 4",
-  nextBestAction: "Apply directly."
+  nextBestAction: ["Apply directly."]
 }
 
 const PENDING_REQUEST = {

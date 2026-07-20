@@ -35,7 +35,7 @@ function rawWithConfidence(confidence: number): RawRecommendation {
     strengths: ["Strength one"],
     gaps: ["Gap one"],
     applicationEffort: { level: "Low", prepTime: "2-4 Hours", interviewRounds: "Likely 4" },
-    nextAction: "Apply now."
+    nextActions: ["Apply now."]
   }
 }
 
@@ -54,14 +54,14 @@ describe("mapToOpportunityAnalysis", () => {
     )
   })
 
-  it("maps gaps/applicationEffort/nextAction/summary to the domain shape", () => {
+  it("maps gaps/applicationEffort/nextActions/summary to the domain shape", () => {
     const analysis = mapToOpportunityAnalysis(rawWithConfidence(90), input)
     expect(analysis.missingSkills).toEqual(["Gap one"])
     expect(analysis.strengths).toEqual(["Strength one"])
     expect(analysis.preparationEffort).toBe("Low")
     expect(analysis.prepTime).toBe("2-4 Hours")
     expect(analysis.interviewRounds).toBe("Likely 4")
-    expect(analysis.nextBestAction).toBe("Apply now.")
+    expect(analysis.nextBestAction).toEqual(["Apply now."])
     expect(analysis.recommendation.reasoning).toBe("Summary.")
   })
 

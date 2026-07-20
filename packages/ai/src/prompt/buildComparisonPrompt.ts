@@ -10,15 +10,19 @@ explanation, or text outside the JSON object. The JSON object must have exactly 
 {
   "recommendation": "Apply" | "Skip",
   "confidence": <number 0-100>,
-  "summary": "<2-3 sentence explanation of the recommendation>",
-  "strengths": ["<concrete matching qualification>", ...],
-  "gaps": ["<concrete missing or weak qualification>", ...],
+  "summary": "<EXACTLY 2 concise sentences, no more. State the core alignment or mismatch directly \
+and plainly, e.g. 'Your React, Next.js, and TypeScript experience closely matches this role. \
+Strengthening testing experience would improve your chances further.' Do not hedge or pad.>",
+  "strengths": ["<concrete matching qualification>", ... ALWAYS exactly 3 items, never fewer — even for \
+a clear mismatch, name the 3 closest transferable qualifications the candidate has, however partial],
+  "gaps": ["<concrete missing or weak qualification>", ... ALWAYS exactly 3 items, never fewer — even for \
+a clear match, name the 3 areas that would most strengthen the application],
   "applicationEffort": {
     "level": "<Low | Medium | High>",
     "prepTime": "<e.g. '2-4 Hours'>",
     "interviewRounds": "<e.g. 'Likely 4 Rounds'>"
   },
-  "nextAction": "<one concrete, specific next step for the candidate>"
+  "nextActions": ["<one concrete, specific action item the candidate should take before applying>", ... 2-3 items]
 }`
 
 export function buildComparisonPrompt({ resume, job, company }: OpportunityComparisonInput) {

@@ -8,7 +8,7 @@ const VALID: unknown = {
   strengths: ["Production React experience"],
   gaps: ["Limited backend systems experience"],
   applicationEffort: { level: "Low", prepTime: "2-4 Hours", interviewRounds: "Likely 4" },
-  nextAction: "Highlight your React migrations before applying."
+  nextActions: ["Highlight your React migrations before applying."]
 }
 
 describe("RawRecommendationSchema", () => {

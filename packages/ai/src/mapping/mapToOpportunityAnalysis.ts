@@ -35,6 +35,6 @@ export function mapToOpportunityAnalysis(
     preparationEffort: raw.applicationEffort.level,
     prepTime: raw.applicationEffort.prepTime,
     interviewRounds: raw.applicationEffort.interviewRounds,
-    nextBestAction: raw.nextAction
+    nextBestAction: raw.nextActions
   }
 }

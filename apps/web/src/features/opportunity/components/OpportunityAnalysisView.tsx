@@ -21,7 +21,7 @@ export function OpportunityAnalysisView({ analysis }: { analysis: OpportunityAna
       <div className="border-t border-neutral-200 dark:border-neutral-800" />
 
       <p className="text-center text-xs text-neutral-400">
-        Recommendation generated from your resume and this job description.
+        Based on your uploaded resume and this job description.
       </p>
 
       <div className="border-t border-neutral-200 dark:border-neutral-800" />
@@ -36,7 +36,7 @@ export function OpportunityAnalysisView({ analysis }: { analysis: OpportunityAna
 
       <StrengthsAndGaps strengths={analysis.strengths} gaps={analysis.missingSkills} />
 
-      <NextBestAction action={analysis.nextBestAction} />
+      <NextBestAction actions={analysis.nextBestAction} />
     </article>
   )
 }

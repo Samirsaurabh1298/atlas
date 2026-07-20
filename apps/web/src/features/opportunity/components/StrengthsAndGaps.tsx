@@ -13,14 +13,18 @@ export function StrengthsAndGaps({ strengths, gaps }: StrengthsAndGapsProps) {
           <Zap className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
           Key Strengths
         </h2>
-        <ul className="flex flex-col gap-2">
-          {strengths.map((strength) => (
-            <li key={strength} className="flex items-start gap-2 text-sm text-indigo-700 dark:text-indigo-300">
-              <CircleCheckBig className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
-              {strength}
-            </li>
-          ))}
-        </ul>
+        {strengths.length > 0 ? (
+          <ul className="flex flex-col gap-2">
+            {strengths.map((strength) => (
+              <li key={strength} className="flex items-start gap-2 text-sm text-indigo-700 dark:text-indigo-300">
+                <CircleCheckBig className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
+                {strength}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-neutral-400">No strong matches identified for this specific role.</p>
+        )}
       </section>
 
       <section aria-labelledby="gaps-heading" className="flex flex-col gap-3">
@@ -28,14 +32,18 @@ export function StrengthsAndGaps({ strengths, gaps }: StrengthsAndGapsProps) {
           <TriangleAlert className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
           Potential Gaps
         </h2>
-        <ul className="flex flex-col gap-2">
-          {gaps.map((gap) => (
-            <li key={gap} className="flex items-start gap-2 text-sm text-indigo-700 dark:text-indigo-300">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" aria-hidden="true" />
-              {gap}
-            </li>
-          ))}
-        </ul>
+        {gaps.length > 0 ? (
+          <ul className="flex flex-col gap-2">
+            {gaps.map((gap) => (
+              <li key={gap} className="flex items-start gap-2 text-sm text-indigo-700 dark:text-indigo-300">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" aria-hidden="true" />
+                {gap}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-neutral-400">No significant gaps identified.</p>
+        )}
       </section>
     </div>
   )
