@@ -21,6 +21,27 @@ describe("createNotImplementedProvider", () => {
           education: [],
           certifications: []
         },
+        candidateProfile: {
+          name: "",
+          yearsOfExperience: 0,
+          currentRole: "",
+          previousCompanies: [],
+          education: [],
+          primaryTechnologies: [],
+          secondaryTechnologies: [],
+          frameworks: [],
+          backendSkills: [],
+          frontendSkills: [],
+          cloud: [],
+          testing: [],
+          databases: [],
+          architecture: [],
+          leadership: [],
+          openSource: [],
+          domainExperience: [],
+          projects: [],
+          certifications: []
+        },
         job: {
           title: "",
           url: "https://example.com",
@@ -28,8 +49,12 @@ describe("createNotImplementedProvider", () => {
           requiredSkills: [],
           preferredSkills: [],
           location: "",
+          remoteType: "",
           employmentType: "",
-          experienceRequired: ""
+          seniority: "",
+          experienceRequired: "",
+          benefits: [],
+          industry: ""
         },
         company: { name: "" }
       })

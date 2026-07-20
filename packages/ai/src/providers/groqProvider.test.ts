@@ -27,6 +27,27 @@ const input: OpportunityComparisonInput = {
     education: [],
     certifications: []
   },
+  candidateProfile: {
+    name: "Samir Saurabh",
+    yearsOfExperience: 5,
+    currentRole: "Senior Backend Engineer",
+    previousCompanies: [],
+    education: [],
+    primaryTechnologies: [],
+    secondaryTechnologies: [],
+    frameworks: [],
+    backendSkills: [],
+    frontendSkills: [],
+    cloud: [],
+    testing: [],
+    databases: [],
+    architecture: [],
+    leadership: [],
+    openSource: [],
+    domainExperience: [],
+    projects: [],
+    certifications: []
+  },
   job: {
     title: "Senior Backend Engineer",
     url: "https://boards.greenhouse.io/acme/jobs/1",
@@ -34,8 +55,12 @@ const input: OpportunityComparisonInput = {
     requiredSkills: [],
     preferredSkills: [],
     location: "Remote",
+    remoteType: "Remote",
     employmentType: "Full-time",
-    experienceRequired: "5+ years"
+    seniority: "Senior",
+    experienceRequired: "5+ years",
+    benefits: [],
+    industry: ""
   },
   company: { name: "Acme" }
 }
@@ -75,6 +100,16 @@ describe("groqProvider.generateOpportunityAnalysis", () => {
     expect(result.recommendation.value).toBe("apply")
     expect(result.recommendation.confidence).toBe("high")
     expect(result.company).toBe(input.company)
+  })
+
+  it("calls Groq with temperature 0 for consistency", async () => {
+    createCompletionMock.mockResolvedValue({
+      choices: [{ message: { content: JSON.stringify(VALID_RAW_RESPONSE) } }]
+    })
+
+    await groqProvider.generateOpportunityAnalysis(input)
+
+    expect(createCompletionMock).toHaveBeenCalledWith(expect.objectContaining({ temperature: 0 }))
   })
 
   it("throws AI_PARSE_FAILURE when the response is not valid JSON", async () => {

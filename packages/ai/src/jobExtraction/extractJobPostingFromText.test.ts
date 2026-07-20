@@ -22,8 +22,12 @@ const VALID_RESPONSE = {
   requiredSkills: ["TypeScript"],
   preferredSkills: ["Kubernetes"],
   location: "Remote",
+  remoteType: "Remote",
   employmentType: "Full-time",
-  experienceRequired: "5+ years"
+  seniority: "Senior",
+  experienceRequired: "5+ years",
+  benefits: ["Health insurance"],
+  industry: "Fintech"
 }
 
 describe("extractJobPostingFromText", () => {
@@ -48,6 +52,18 @@ describe("extractJobPostingFromText", () => {
     expect(result.job.title).toBe("Senior Backend Engineer")
     expect(result.job.url).toBe("https://example.com/careers/1")
     expect(result.job.requiredSkills).toEqual(["TypeScript"])
+    expect(result.job.remoteType).toBe("Remote")
+    expect(result.job.seniority).toBe("Senior")
+    expect(result.job.benefits).toEqual(["Health insurance"])
+    expect(result.job.industry).toBe("Fintech")
+  })
+
+  it("calls Groq with temperature 0 for consistency", async () => {
+    createCompletionMock.mockResolvedValue({ choices: [{ message: { content: JSON.stringify(VALID_RESPONSE) } }] })
+
+    await extractJobPostingFromText({ url: "https://example.com/careers/1", text: "job text" })
+
+    expect(createCompletionMock).toHaveBeenCalledWith(expect.objectContaining({ temperature: 0 }))
   })
 
   it("throws AI_PARSE_FAILURE on malformed JSON", async () => {

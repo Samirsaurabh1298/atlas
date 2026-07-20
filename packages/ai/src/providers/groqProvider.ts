@@ -26,6 +26,7 @@ export const groqProvider: AIProvider = {
     try {
       const completion = await client.chat.completions.create({
         model,
+        temperature: 0,
         messages: buildComparisonPrompt(input),
         response_format: { type: "json_object" }
       })

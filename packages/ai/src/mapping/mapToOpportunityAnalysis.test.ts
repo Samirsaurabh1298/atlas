@@ -14,6 +14,27 @@ const input: OpportunityComparisonInput = {
     education: [],
     certifications: []
   },
+  candidateProfile: {
+    name: "Samir Saurabh",
+    yearsOfExperience: 5,
+    currentRole: "Senior Backend Engineer",
+    previousCompanies: [],
+    education: [],
+    primaryTechnologies: [],
+    secondaryTechnologies: [],
+    frameworks: [],
+    backendSkills: [],
+    frontendSkills: [],
+    cloud: [],
+    testing: [],
+    databases: [],
+    architecture: [],
+    leadership: [],
+    openSource: [],
+    domainExperience: [],
+    projects: [],
+    certifications: []
+  },
   job: {
     title: "Senior Backend Engineer",
     url: "https://boards.greenhouse.io/acme/jobs/1",
@@ -21,8 +42,12 @@ const input: OpportunityComparisonInput = {
     requiredSkills: [],
     preferredSkills: [],
     location: "Remote",
+    remoteType: "Remote",
     employmentType: "Full-time",
-    experienceRequired: "5+ years"
+    seniority: "Senior",
+    experienceRequired: "5+ years",
+    benefits: [],
+    industry: ""
   },
   company: { name: "Acme" }
 }

@@ -29,8 +29,12 @@ uppercase if it is a genuine acronym/initialism the company itself always writes
   "requiredSkills": ["<required skill>", ...],
   "preferredSkills": ["<preferred/nice-to-have skill>", ...],
   "location": "<location, or 'Not specified' if unknown>",
+  "remoteType": "<'Remote' | 'Hybrid' | 'Onsite' | 'Not specified'>",
   "employmentType": "<e.g. Full-time, Contract, or 'Not specified'>",
-  "experienceRequired": "<e.g. '5+ years', or 'Not specified'>"
+  "seniority": "<e.g. 'Senior', 'Mid-level', 'Staff', 'Junior', or 'Not specified'>",
+  "experienceRequired": "<e.g. '5+ years', or 'Not specified'>",
+  "benefits": ["<a listed benefit, e.g. 'Health insurance'>", ...],
+  "industry": "<the company's industry/sector, e.g. 'Fintech', 'E-commerce', or 'Not specified'>"
 }
 
 If a hint value is provided for company, title, or location, prefer it unless the page text clearly contradicts it.`
@@ -47,6 +51,7 @@ export async function extractJobPostingFromText(input: JobPageContentInput): Pro
   try {
     const completion = await client.chat.completions.create({
       model,
+      temperature: 0,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         {

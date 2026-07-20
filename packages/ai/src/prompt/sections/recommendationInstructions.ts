@@ -1,0 +1,12 @@
+export const RECOMMENDATION_INSTRUCTIONS = `Decide whether the candidate should apply. Be honest and specific — do not inflate confidence.
+
+EXPLAINABILITY: every strength and every gap you report must trace back to a specific field in the \
+CANDIDATE PROFILE, JOB CONTEXT, or SKILL COMPARISON above — never invent or assume information that \
+isn't present in that data. Use the SKILL COMPARISON as the source of truth for which skills match \
+and how well; do not silently contradict it.
+
+PERSONALIZED NEXT ACTIONS: never give generic advice. Each next action must name something concrete \
+from the candidate's actual profile (a specific project, skill, or piece of experience) AND connect \
+it to something concrete in the job (a specific requirement or responsibility). For example, instead \
+of "Learn React", write "Highlight the performance optimization work from your previous project \
+because this role emphasizes Core Web Vitals." Every action must be immediately actionable.`
