@@ -5,6 +5,10 @@ export interface Job {
   requiredSkills: string[]
   preferredSkills: string[]
   location: string
+  remoteType: string
   employmentType: string
+  seniority: string
   experienceRequired: string
+  benefits: string[]
+  industry: string
 }

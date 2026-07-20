@@ -39,11 +39,14 @@ export const greenhouseProvider: JobProvider = {
         `https://boards-api.greenhouse.io/v1/boards/${boardToken}/jobs/${jobId}?content=true`
       )
       if (!response.ok) {
-        throw new Error(`Greenhouse API responded with ${response.status}`)
+        throw new AnalysisError("JOB_PAGE_UNAVAILABLE")
       }
       job = (await response.json()) as GreenhouseJob
-    } catch {
-      throw new AnalysisError("UNSUPPORTED_JOB_SITE")
+    } catch (error) {
+      if (error instanceof AnalysisError) {
+        throw error
+      }
+      throw new AnalysisError("JOB_PAGE_UNAVAILABLE")
     }
 
     const description = job.content ? cheerio.load(job.content)("body").text().replace(/\s+/g, " ").trim() : ""

@@ -20,11 +20,14 @@ export const genericHtmlProvider: JobProvider = {
         headers: { "User-Agent": "Mozilla/5.0 (compatible; AtlasBot/1.0)" }
       })
       if (!response.ok) {
-        throw new Error(`Job page responded with ${response.status}`)
+        throw new AnalysisError("JOB_PAGE_UNAVAILABLE")
       }
       html = await response.text()
-    } catch {
-      throw new AnalysisError("UNSUPPORTED_JOB_SITE")
+    } catch (error) {
+      if (error instanceof AnalysisError) {
+        throw error
+      }
+      throw new AnalysisError("JOB_PAGE_UNAVAILABLE")
     }
 
     const $ = cheerio.load(html)

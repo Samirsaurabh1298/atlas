@@ -47,7 +47,7 @@ describe("greenhouseProvider.fetchJobPosting", () => {
     expect(result.text).not.toContain("<p>")
   })
 
-  it("throws UNSUPPORTED_JOB_SITE when the Greenhouse API call fails", async () => {
+  it("throws JOB_PAGE_UNAVAILABLE when the Greenhouse API call returns a non-ok status", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({ ok: false, status: 404 })
@@ -55,6 +55,14 @@ describe("greenhouseProvider.fetchJobPosting", () => {
 
     await expect(
       greenhouseProvider.fetchJobPosting(new URL("https://boards.greenhouse.io/acme-corp/jobs/999999"))
-    ).rejects.toMatchObject({ code: "UNSUPPORTED_JOB_SITE" })
+    ).rejects.toMatchObject({ code: "JOB_PAGE_UNAVAILABLE" })
+  })
+
+  it("throws JOB_PAGE_UNAVAILABLE when the network request itself fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network down")))
+
+    await expect(
+      greenhouseProvider.fetchJobPosting(new URL("https://boards.greenhouse.io/acme-corp/jobs/999999"))
+    ).rejects.toMatchObject({ code: "JOB_PAGE_UNAVAILABLE" })
   })
 })

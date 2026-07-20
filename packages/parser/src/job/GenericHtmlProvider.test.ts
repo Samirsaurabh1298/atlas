@@ -39,11 +39,19 @@ describe("genericHtmlProvider", () => {
     expect(result.text).not.toContain("Home | Careers")
   })
 
-  it("throws UNSUPPORTED_JOB_SITE when the fetch fails", async () => {
+  it("throws JOB_PAGE_UNAVAILABLE when the fetch returns a non-ok status", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 500 }))
 
     await expect(genericHtmlProvider.fetchJobPosting(new URL("https://example.com/careers/123"))).rejects.toMatchObject(
-      { code: "UNSUPPORTED_JOB_SITE" }
+      { code: "JOB_PAGE_UNAVAILABLE" }
+    )
+  })
+
+  it("throws JOB_PAGE_UNAVAILABLE when the network request itself fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network down")))
+
+    await expect(genericHtmlProvider.fetchJobPosting(new URL("https://example.com/careers/123"))).rejects.toMatchObject(
+      { code: "JOB_PAGE_UNAVAILABLE" }
     )
   })
 

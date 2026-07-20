@@ -1,3 +1,4 @@
+export * from "./domain/CandidateProfile"
 export * from "./domain/Company"
 export * from "./domain/Job"
 export * from "./domain/Resume"

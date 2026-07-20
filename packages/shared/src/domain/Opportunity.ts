@@ -1,4 +1,5 @@
 import { z } from "zod"
+import type { CandidateProfile } from "./CandidateProfile"
 import type { Company } from "./Company"
 import type { Job } from "./Job"
 import type { Resume } from "./Resume"
@@ -28,6 +29,7 @@ export interface OpportunityAnalysis {
 
 export interface OpportunityComparisonInput {
   resume: Resume
+  candidateProfile: CandidateProfile
   job: Job
   company: Company
 }
