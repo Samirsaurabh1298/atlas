@@ -1,6 +1,6 @@
 import { AnalysisError } from "@atlas/shared"
 import { fetchJobPosting, parseResumePdf } from "@atlas/parser"
-import { extractJobPostingFromText, groqProvider } from "@atlas/ai"
+import { extractCandidateProfileFromResume, extractJobPostingFromText, groqProvider } from "@atlas/ai"
 import type { PipelineEvent } from "./types"
 
 const PDF_MAGIC_BYTES = Buffer.from("%PDF-")
@@ -31,6 +31,7 @@ export async function* runAnalysisPipeline(
 
     yield { type: "stage", stage: "reading_resume", status: "current" }
     const resume = await parseResumePdf(resumeBuffer, resumeFilename)
+    const candidateProfile = await extractCandidateProfileFromResume(resume)
     yield { type: "stage", stage: "reading_resume", status: "done" }
 
     yield { type: "stage", stage: "extracting_job", status: "current" }
@@ -39,7 +40,7 @@ export async function* runAnalysisPipeline(
     yield { type: "stage", stage: "extracting_job", status: "done" }
 
     yield { type: "stage", stage: "comparing_skills", status: "current" }
-    const analysis = await groqProvider.generateOpportunityAnalysis({ resume, job, company })
+    const analysis = await groqProvider.generateOpportunityAnalysis({ resume, candidateProfile, job, company })
     yield { type: "stage", stage: "comparing_skills", status: "done" }
 
     yield { type: "stage", stage: "preparing_recommendation", status: "current" }

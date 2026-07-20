@@ -4,6 +4,7 @@ import { AnalysisError } from "@atlas/shared"
 const parseResumePdfMock = vi.fn()
 const fetchJobPostingMock = vi.fn()
 const extractJobPostingFromTextMock = vi.fn()
+const extractCandidateProfileFromResumeMock = vi.fn()
 const generateOpportunityAnalysisMock = vi.fn()
 
 vi.mock("@atlas/parser", () => ({
@@ -13,6 +14,7 @@ vi.mock("@atlas/parser", () => ({
 
 vi.mock("@atlas/ai", () => ({
   extractJobPostingFromText: (...args: unknown[]) => extractJobPostingFromTextMock(...args),
+  extractCandidateProfileFromResume: (...args: unknown[]) => extractCandidateProfileFromResumeMock(...args),
   groqProvider: { generateOpportunityAnalysis: (...args: unknown[]) => generateOpportunityAnalysisMock(...args) }
 }))
 
@@ -20,7 +22,37 @@ const { runAnalysisPipeline } = await import("./runAnalysisPipeline")
 
 const VALID_PDF_BUFFER = Buffer.concat([Buffer.from("%PDF-1.4\n"), Buffer.from("some content")])
 
-const FAKE_RESUME = { filename: "resume.pdf", rawText: "text", name: "Samir", experience: [], skills: [], projects: [], education: [], certifications: [] }
+const FAKE_RESUME = {
+  filename: "resume.pdf",
+  rawText: "text",
+  name: "Samir",
+  experience: [],
+  skills: [],
+  projects: [],
+  education: [],
+  certifications: []
+}
+const FAKE_CANDIDATE_PROFILE = {
+  name: "Samir",
+  yearsOfExperience: 5,
+  currentRole: "Engineer",
+  previousCompanies: [],
+  education: [],
+  primaryTechnologies: [],
+  secondaryTechnologies: [],
+  frameworks: [],
+  backendSkills: [],
+  frontendSkills: [],
+  cloud: [],
+  testing: [],
+  databases: [],
+  architecture: [],
+  leadership: [],
+  openSource: [],
+  domainExperience: [],
+  projects: [],
+  certifications: []
+}
 const FAKE_JOB_PAGE = { url: "https://example.com", text: "job text" }
 const FAKE_COMPANY = { name: "Acme" }
 const FAKE_JOB = {
@@ -30,8 +62,12 @@ const FAKE_JOB = {
   requiredSkills: [],
   preferredSkills: [],
   location: "",
+  remoteType: "",
   employmentType: "",
-  experienceRequired: ""
+  seniority: "",
+  experienceRequired: "",
+  benefits: [],
+  industry: ""
 }
 const FAKE_ANALYSIS = {
   company: FAKE_COMPANY,
@@ -60,6 +96,7 @@ describe("runAnalysisPipeline", () => {
 
   it("yields stage events in order and a final result event on success", async () => {
     parseResumePdfMock.mockResolvedValue(FAKE_RESUME)
+    extractCandidateProfileFromResumeMock.mockResolvedValue(FAKE_CANDIDATE_PROFILE)
     fetchJobPostingMock.mockResolvedValue(FAKE_JOB_PAGE)
     extractJobPostingFromTextMock.mockResolvedValue({ company: FAKE_COMPANY, job: FAKE_JOB })
     generateOpportunityAnalysisMock.mockResolvedValue(FAKE_ANALYSIS)
@@ -77,6 +114,13 @@ describe("runAnalysisPipeline", () => {
       { type: "stage", stage: "preparing_recommendation", status: "done" },
       { type: "result", data: FAKE_ANALYSIS }
     ])
+    expect(extractCandidateProfileFromResumeMock).toHaveBeenCalledWith(FAKE_RESUME)
+    expect(generateOpportunityAnalysisMock).toHaveBeenCalledWith({
+      resume: FAKE_RESUME,
+      candidateProfile: FAKE_CANDIDATE_PROFILE,
+      job: FAKE_JOB,
+      company: FAKE_COMPANY
+    })
   })
 
   it("yields an INVALID_URL error and stops without touching the resume parser", async () => {
@@ -103,6 +147,19 @@ describe("runAnalysisPipeline", () => {
       { type: "stage", stage: "reading_resume", status: "current" },
       { type: "error", code: "UNREADABLE_PDF", message: expect.any(String) }
     ])
+  })
+
+  it("propagates a typed AnalysisError raised during candidate-profile extraction (still within reading_resume)", async () => {
+    parseResumePdfMock.mockResolvedValue(FAKE_RESUME)
+    extractCandidateProfileFromResumeMock.mockRejectedValue(new AnalysisError("AI_TIMEOUT"))
+
+    const events = await collectEvents(runAnalysisPipeline(VALID_PDF_BUFFER, "resume.pdf", "https://example.com"))
+
+    expect(events).toEqual([
+      { type: "stage", stage: "reading_resume", status: "current" },
+      { type: "error", code: "AI_TIMEOUT", message: expect.any(String) }
+    ])
+    expect(fetchJobPostingMock).not.toHaveBeenCalled()
   })
 
   it("never throws — an unexpected error becomes an UNKNOWN error event", async () => {
