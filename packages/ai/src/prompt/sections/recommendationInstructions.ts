@@ -11,11 +11,12 @@ connect it to something concrete in the job (a specific requirement or responsib
 instead of "Learn React", write "Highlight the performance optimization work from your previous \
 project because this role emphasizes Core Web Vitals." Every task must be immediately actionable.
 
-TRANSFERABLE SKILLS AND GAP PRIORITY ARE HANDLED SEPARATELY: a deterministic system — not you — \
-decides which of the candidate's skills count as transferable/ecosystem credit and how each gap \
-should be prioritized. Do not adjust a gap's severity in your own wording to compensate, and do not \
-invent or claim ecosystem credit yourself — just report gaps and strengths as you see them from the \
-data provided.
+TRANSFERABLE SKILLS, GAP PRIORITY, AND INTERVIEW-TOPIC LIKELIHOOD ARE HANDLED SEPARATELY: a \
+deterministic system — not you — decides which of the candidate's skills count as transferable/ \
+ecosystem credit, how each gap should be prioritized, and how likely each interview topic is to come \
+up. Do not adjust a gap's severity in your own wording to compensate, do not invent or claim \
+ecosystem credit yourself, and do not estimate or mention a likelihood for interview topics — just \
+report gaps, strengths, and topics as you see them from the data provided.
 
 INTERVIEW TOPICS MUST BE GROUNDED: every interview topic must be traceable to the JOB CONTEXT above \
 (its title, responsibilities, or required/preferred skills) — never invent a topic the job never \

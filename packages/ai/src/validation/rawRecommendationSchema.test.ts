@@ -18,11 +18,7 @@ const VALID: unknown = {
     { action: "Review GraphQL fundamentals", hoursEstimate: 2 },
     { action: "Revise system design basics", hoursEstimate: 3 }
   ],
-  interviewTopics: [
-    { topic: "React Architecture", likelihood: 5, reason: "The role centers on React component ownership." },
-    { topic: "System Design", likelihood: 4, reason: "Senior roles typically probe system design." },
-    { topic: "GraphQL", likelihood: 3, reason: "Listed as a required skill." }
-  ]
+  interviewTopics: [{ topic: "React Architecture" }, { topic: "System Design" }, { topic: "GraphQL" }]
 }
 
 describe("RawRecommendationSchema", () => {
@@ -81,23 +77,20 @@ describe("RawRecommendationSchema", () => {
   })
 
   it("rejects interviewTopics with fewer than 3 or more than 5 items", () => {
+    expect(RawRecommendationSchema.safeParse({ ...VALID, interviewTopics: [{ topic: "React" }] }).success).toBe(false)
     expect(
       RawRecommendationSchema.safeParse({
         ...VALID,
-        interviewTopics: [{ topic: "React", likelihood: 5, reason: "x" }]
+        interviewTopics: Array.from({ length: 6 }, (_, i) => ({ topic: `Topic ${i}` }))
       }).success
     ).toBe(false)
   })
 
-  it("rejects an interviewTopics likelihood outside the 1-5 integer range", () => {
+  it("rejects an interviewTopics entry with an empty topic string", () => {
     expect(
       RawRecommendationSchema.safeParse({
         ...VALID,
-        interviewTopics: [
-          { topic: "React", likelihood: 6, reason: "x" },
-          { topic: "System Design", likelihood: 4, reason: "x" },
-          { topic: "GraphQL", likelihood: 3, reason: "x" }
-        ]
+        interviewTopics: [{ topic: "" }, { topic: "System Design" }, { topic: "GraphQL" }]
       }).success
     ).toBe(false)
   })

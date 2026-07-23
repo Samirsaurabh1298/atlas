@@ -29,16 +29,10 @@ export const RawRecommendationSchema = z.object({
     )
     .min(2)
     .max(5),
-  interviewTopics: z
-    .array(
-      z.object({
-        topic: z.string().min(1),
-        likelihood: z.number().int().min(1).max(5),
-        reason: z.string().min(1)
-      })
-    )
-    .min(3)
-    .max(5)
+  // Likelihood and its explanation are deterministically computed from the job posting (see
+  // packages/ai/src/interview/calculateInterviewTopicLikelihood.ts), not asked of the AI — "how
+  // likely is this to come up" is a job-analysis signal, not something worth trusting a guess for.
+  interviewTopics: z.array(z.object({ topic: z.string().min(1) })).min(3).max(5)
 })
 
 export type RawRecommendation = z.infer<typeof RawRecommendationSchema>

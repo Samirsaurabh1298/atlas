@@ -70,11 +70,7 @@ function buildRaw(overrides: Partial<RawRecommendation> = {}): RawRecommendation
       { action: "Review MongoDB", hoursEstimate: 2 },
       { action: "Practice system design", hoursEstimate: 3 }
     ],
-    interviewTopics: [
-      { topic: "Node.js Architecture", likelihood: 5, reason: "Core requirement." },
-      { topic: "MongoDB", likelihood: 3, reason: "Required skill." },
-      { topic: "System Design", likelihood: 4, reason: "Senior role." }
-    ],
+    interviewTopics: [{ topic: "Node.js Architecture" }, { topic: "MongoDB" }, { topic: "System Design" }],
     ...overrides
   }
 }
@@ -125,10 +121,22 @@ describe("mapToOpportunityAnalysis", () => {
     expect(analysis.interviewRounds).toBe("Likely 4")
   })
 
-  it("passes through strengths and interviewTopics as-is", () => {
+  it("passes through strengths as-is", () => {
     const analysis = mapToOpportunityAnalysis(buildRaw(), input, buildMeta())
     expect(analysis.strengths).toEqual(["Strength one", "Strength two", "Strength three"])
-    expect(analysis.interviewTopics).toEqual(buildRaw().interviewTopics)
+  })
+
+  it("computes interview-topic likelihood and reason deterministically from the job — never from the AI — sorted most-likely first", () => {
+    const analysis = mapToOpportunityAnalysis(buildRaw(), input, buildMeta())
+    expect(analysis.interviewTopics).toEqual([
+      { topic: "Node.js Architecture", likelihood: 4, reason: "the job explicitly emphasizes Node.js." },
+      { topic: "MongoDB", likelihood: 4, reason: "the job explicitly emphasizes MongoDB." },
+      {
+        topic: "System Design",
+        likelihood: 1,
+        reason: "no strong signal was found for this topic in the job description."
+      }
+    ])
   })
 
   it("prioritizes gaps deterministically via prioritizeGaps, attaching a priority to each", () => {

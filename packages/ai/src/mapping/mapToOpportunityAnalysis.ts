@@ -3,6 +3,7 @@ import { bandOverallFit } from "../confidence/bandConfidence"
 import { calculateConfidence } from "../confidence/calculateConfidence"
 import { generateSkillEvidence } from "../evidence/generateSkillEvidence"
 import { prioritizeGaps } from "../gaps/prioritizeGaps"
+import { calculateInterviewTopicLikelihood } from "../interview/calculateInterviewTopicLikelihood"
 import type { SkillComparison } from "../matching/types"
 import { buildPreparationRoadmap } from "../roadmap/buildPreparationRoadmap"
 import { detectTransferableSkills } from "../transferable/detectTransferableSkills"
@@ -31,6 +32,12 @@ export function mapToOpportunityAnalysis(
 
   const preparationRoadmap = buildPreparationRoadmap(raw.preparationRoadmap)
 
+  // Likelihood (and its explanation) is never trusted from the AI — it's calculated from how the
+  // topic's keywords actually appear in the job posting, then sorted most-likely first.
+  const interviewTopics = raw.interviewTopics
+    .map(({ topic }) => ({ topic, ...calculateInterviewTopicLikelihood(topic, input.job) }))
+    .sort((a, b) => b.likelihood - a.likelihood)
+
   return {
     company: input.company,
     job: input.job,
@@ -51,6 +58,6 @@ export function mapToOpportunityAnalysis(
     confidenceBreakdown,
     transferableSkills: detectTransferableSkills(input.candidateProfile, input.job),
     preparationRoadmap,
-    interviewTopics: raw.interviewTopics
+    interviewTopics
   }
 }

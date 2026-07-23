@@ -34,8 +34,7 @@ before applying or interviewing, per the PERSONALIZED NEXT ACTIONS rule above>",
 (most important first)],
   "interviewTopics": [{"topic": "<a specific likely interview topic — must name something drawn from \
 the JOB CONTEXT's title, responsibilities, or required/preferred skills, e.g. 'React Architecture' or \
-'System Design'>", "likelihood": <integer 1-5, how likely this topic comes up, 5 = near-certain>, \
-"reason": "<ONE short sentence explaining why this topic was selected, grounded in the JOB CONTEXT, \
-e.g. 'The role explicitly calls for React component library ownership.'>"}, ... 3-5 items, ordered \
-most-likely first]
+'System Design'>"}, ... 3-5 items, ordered by how central each topic is to the role, most central \
+first. Do NOT include a likelihood or reason for these — that is calculated separately from the job \
+posting, not something you should estimate.]
 }`

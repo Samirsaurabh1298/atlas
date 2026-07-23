@@ -12,18 +12,20 @@ const TIER_LABELS: Record<SkillEvidence["tier"], string> = {
   missing: "Missing"
 }
 
+// Static design tokens keyed by match tier — the bar width and color are never computed per-skill,
+// only ever looked up from the deterministic tier the matching engine already assigned.
 const TIER_TEXT_STYLES: Record<SkillEvidence["tier"], string> = {
   strong: "text-green-700 dark:text-green-400",
-  partial: "text-indigo-600 dark:text-indigo-400",
-  weak: "text-amber-600 dark:text-amber-400",
+  partial: "text-blue-600 dark:text-blue-400",
+  weak: "text-orange-600 dark:text-orange-400",
   missing: "text-neutral-400"
 }
 
 const TIER_BAR_STYLES: Record<SkillEvidence["tier"], string> = {
   strong: "w-full bg-green-500",
-  partial: "w-3/5 bg-indigo-500",
-  weak: "w-[30%] bg-amber-500",
-  missing: "w-[8%] bg-neutral-300 dark:bg-neutral-600"
+  partial: "w-[65%] bg-blue-500",
+  weak: "w-[30%] bg-orange-500",
+  missing: "w-0 bg-neutral-300 dark:bg-neutral-600"
 }
 
 // A small, deliberately simple keyword-based icon picker — not a full brand-icon library, just
