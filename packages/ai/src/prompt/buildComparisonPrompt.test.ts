@@ -53,35 +53,50 @@ const input: OpportunityComparisonInput = {
 
 describe("buildComparisonPrompt", () => {
   it("includes a system message with the hiring-manager persona, recommendation instructions, and JSON schema", () => {
-    const [systemMessage] = buildComparisonPrompt(input)
-    expect(systemMessage.role).toBe("system")
-    expect(systemMessage.content).toContain("experienced engineering hiring manager")
-    expect(systemMessage.content).toContain("PERSONALIZED NEXT ACTIONS")
-    expect(systemMessage.content).toContain("ONLY a single valid JSON object")
-    expect(systemMessage.content).toContain("applicationEffort")
+    const { messages } = buildComparisonPrompt(input)
+    const [systemMessage] = messages
+    expect(systemMessage?.role).toBe("system")
+    expect(systemMessage?.content).toContain("experienced engineering hiring manager")
+    expect(systemMessage?.content).toContain("PERSONALIZED NEXT ACTIONS")
+    expect(systemMessage?.content).toContain("ONLY a single valid JSON object")
+    expect(systemMessage?.content).toContain("applicationEffort")
   })
 
   it("includes the candidate profile data in the user message", () => {
-    const [, userMessage] = buildComparisonPrompt(input)
-    expect(userMessage.role).toBe("user")
-    expect(userMessage.content).toContain("CANDIDATE PROFILE")
-    expect(userMessage.content).toContain("Samir Saurabh")
-    expect(userMessage.content).toContain("Senior Backend Engineer")
+    const {
+      messages: [, userMessage]
+    } = buildComparisonPrompt(input)
+    expect(userMessage?.role).toBe("user")
+    expect(userMessage?.content).toContain("CANDIDATE PROFILE")
+    expect(userMessage?.content).toContain("Samir Saurabh")
+    expect(userMessage?.content).toContain("Senior Backend Engineer")
   })
 
   it("includes the job context data in the user message", () => {
-    const [, userMessage] = buildComparisonPrompt(input)
-    expect(userMessage.content).toContain("JOB CONTEXT")
-    expect(userMessage.content).toContain("Acme")
-    expect(userMessage.content).toContain("Fintech")
+    const {
+      messages: [, userMessage]
+    } = buildComparisonPrompt(input)
+    expect(userMessage?.content).toContain("JOB CONTEXT")
+    expect(userMessage?.content).toContain("Acme")
+    expect(userMessage?.content).toContain("Fintech")
   })
 
   it("includes a deterministically-computed skill comparison in the user message", () => {
-    const [, userMessage] = buildComparisonPrompt(input)
-    expect(userMessage.content).toContain("SKILL COMPARISON")
+    const {
+      messages: [, userMessage]
+    } = buildComparisonPrompt(input)
+    expect(userMessage?.content).toContain("SKILL COMPARISON")
     // TypeScript is in the candidate's primaryTechnologies -> strong match
-    expect(userMessage.content).toContain("Strong Match")
+    expect(userMessage?.content).toContain("Strong Match")
     // Kubernetes has no match anywhere in the candidate profile -> missing
-    expect(userMessage.content).toContain("Missing")
+    expect(userMessage?.content).toContain("Missing")
+  })
+
+  it("also returns the computed skill comparisons directly, so callers can reuse them without recomputing", () => {
+    const { requiredComparisons } = buildComparisonPrompt(input)
+    expect(requiredComparisons).toEqual([
+      { skill: "TypeScript", tier: "strong" },
+      { skill: "Kubernetes", tier: "missing" }
+    ])
   })
 })

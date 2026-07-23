@@ -17,6 +17,9 @@ describe("RecommendationBanner", () => {
     expect(screen.getByText(/apple/i)).toBeInTheDocument()
     expect(screen.getByText(/senior backend engineer/i)).toBeInTheDocument()
     expect(screen.getByText("Strong Match")).toBeInTheDocument()
+    expect(screen.getByText("Strong match")).toBeInTheDocument()
+    expect(screen.getByText("for your background")).toBeInTheDocument()
+    expect(screen.getByText("Strong technical overlap.")).toBeInTheDocument()
   })
 
   it("shows the Skip recommendation", () => {

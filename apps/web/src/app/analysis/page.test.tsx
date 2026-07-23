@@ -35,8 +35,12 @@ const FAKE_ANALYSIS = {
     requiredSkills: [],
     preferredSkills: [],
     location: "",
+    remoteType: "",
     employmentType: "",
-    experienceRequired: ""
+    seniority: "",
+    experienceRequired: "",
+    benefits: [],
+    industry: ""
   },
   resume: {
     filename: "resume.pdf",
@@ -51,11 +55,21 @@ const FAKE_ANALYSIS = {
   recommendation: { value: "apply", confidence: "high", reasoning: "Strong technical overlap." },
   overallFit: "strong",
   strengths: ["Strong backend experience"],
-  missingSkills: [{ category: "Kubernetes", detail: "No production Kubernetes experience found." }],
+  missingSkills: [{ category: "Kubernetes", detail: "No production Kubernetes experience found.", priority: "important" }],
   preparationEffort: "Low",
   prepTime: "2-4 Hours",
   interviewRounds: "Likely 4",
-  nextBestAction: ["Apply directly."]
+  nextBestAction: ["Apply directly."],
+  skillEvidence: [],
+  confidenceBreakdown: {
+    score: 88,
+    band: "high",
+    explanation: "This recommendation has high confidence because your skills strongly cover this role's required skills.",
+    factors: []
+  },
+  transferableSkills: [],
+  preparationRoadmap: { tasks: [{ order: 1, action: "Apply directly.", hoursEstimate: 1 }], totalHoursEstimate: 1 },
+  interviewTopics: []
 }
 
 const PENDING_REQUEST = {

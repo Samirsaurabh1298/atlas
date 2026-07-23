@@ -40,6 +40,25 @@ frontendSkills, cloud, testing, and databases must be a SHORT, CANONICAL skill n
 or projects, never embedded in a skill entry, since these lists are matched programmatically \
 against job requirements and noisy entries break that matching.
 
+NEVER DROP A LISTED SKILL: every technology, tool, or practice explicitly named in the resume's \
+skills/experience text MUST end up in one of the technology array fields above — it is never \
+acceptable for a skill to exist only inside a free-text field like projects or currentRole and \
+nowhere else, since only the array fields are matched against job requirements. This applies \
+especially to developer tools and practices that don't obviously belong to one category — e.g. \
+Git, GitHub, CI/CD, Jenkins, GitHub Actions, Docker, Kubernetes, Webpack. Place each one in the \
+best-fitting field (Docker/Kubernetes → cloud; otherwise → secondaryTechnologies, or \
+primaryTechnologies if the resume shows extensive hands-on use) — but always place it somewhere. \
+When genuinely unsure which field fits, default to secondaryTechnologies rather than omitting the \
+skill.
+
+RELATED-TECHNOLOGY INFERENCE: when the resume names a framework that only runs on top of one \
+specific, well-established underlying runtime or language, also list that runtime/language itself \
+as its own entry (e.g. NestJS, Express.js, or Next.js API routes each imply the Node.js runtime; \
+Django or Flask imply Python; Spring/Spring Boot imply Java) — genuine hands-on framework \
+experience is genuine hands-on experience with what it runs on. Only apply this for unambiguous, \
+well-known runtime relationships; never infer unrelated technologies (e.g. do not infer a cloud \
+provider just because the candidate used Docker).
+
 If a field cannot be determined from the resume, return an empty array (for array fields) or \
 "Not specified" (for string fields) — never omit a field, never invent information not present in \
 the resume text.`

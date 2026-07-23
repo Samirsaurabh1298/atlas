@@ -37,7 +37,13 @@ uppercase if it is a genuine acronym/initialism the company itself always writes
   "industry": "<the company's industry/sector, e.g. 'Fintech', 'E-commerce', or 'Not specified'>"
 }
 
-If a hint value is provided for company, title, or location, prefer it unless the page text clearly contradicts it.`
+If a hint value is provided for company, title, or location, prefer it unless the page text clearly contradicts it.
+
+ATOMIC SKILLS: every entry in requiredSkills and preferredSkills must name exactly ONE technology or \
+skill — never combine several with "and"/"or"/"/" into a single entry. If the posting says "Node.js \
+and Express.js" or "experience with React/Redux", split it into separate entries ("Node.js", \
+"Express.js" — or "React", "Redux"), one technology per entry, so each can be checked individually \
+against a candidate's skills.`
 
 export async function extractJobPostingFromText(input: JobPageContentInput): Promise<{ company: Company; job: Job }> {
   const apiKey = process.env.GROQ_API_KEY

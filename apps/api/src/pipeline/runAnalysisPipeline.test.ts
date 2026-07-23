@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { AnalysisError } from "@atlas/shared"
+import { ANALYSIS_STAGE_KEYS, AnalysisError } from "@atlas/shared"
 
 const parseResumePdfMock = vi.fn()
 const fetchJobPostingMock = vi.fn()
@@ -80,7 +80,12 @@ const FAKE_ANALYSIS = {
   preparationEffort: "Low",
   prepTime: "2-4 Hours",
   interviewRounds: "Likely 4",
-  nextBestAction: ["Apply"]
+  nextBestAction: ["Apply"],
+  skillEvidence: [],
+  confidenceBreakdown: { score: 90, band: "high", explanation: "reason", factors: [] },
+  transferableSkills: [],
+  preparationRoadmap: { tasks: [], totalHoursEstimate: 0 },
+  interviewTopics: []
 }
 
 async function collectEvents(gen: AsyncGenerator<unknown>) {
@@ -168,5 +173,20 @@ describe("runAnalysisPipeline", () => {
     const events = await collectEvents(runAnalysisPipeline(VALID_PDF_BUFFER, "resume.pdf", "https://example.com"))
 
     expect(events.at(-1)).toEqual({ type: "error", code: "UNKNOWN", message: expect.any(String) })
+  })
+
+  it("only ever yields the 4 frozen stage keys — Sprint 4's new evidence/validation work must stay internal to comparing_skills, never add a new stage", async () => {
+    parseResumePdfMock.mockResolvedValue(FAKE_RESUME)
+    extractCandidateProfileFromResumeMock.mockResolvedValue(FAKE_CANDIDATE_PROFILE)
+    fetchJobPostingMock.mockResolvedValue(FAKE_JOB_PAGE)
+    extractJobPostingFromTextMock.mockResolvedValue({ company: FAKE_COMPANY, job: FAKE_JOB })
+    generateOpportunityAnalysisMock.mockResolvedValue(FAKE_ANALYSIS)
+
+    const events = await collectEvents(runAnalysisPipeline(VALID_PDF_BUFFER, "resume.pdf", "https://example.com"))
+
+    const stageKeysSeen = events.filter((e): e is { type: "stage"; stage: string } => (e as { type: string }).type === "stage").map((e) => e.stage)
+
+    expect(stageKeysSeen.every((key) => (ANALYSIS_STAGE_KEYS as readonly string[]).includes(key))).toBe(true)
+    expect(new Set(stageKeysSeen)).toEqual(new Set(ANALYSIS_STAGE_KEYS))
   })
 })

@@ -1,4 +1,5 @@
 import type { OpportunityComparisonInput } from "@atlas/shared"
+import { debugLog } from "../debug/debugLog"
 import { matchSkills } from "../matching/matchSkills"
 import { SYSTEM_PROMPT } from "./sections/systemPrompt"
 import { buildResumeContextSection } from "./sections/buildResumeContextSection"
@@ -22,8 +23,12 @@ export function buildComparisonPrompt({ candidateProfile, job, company }: Opport
     `${skillSection.heading}\n${JSON.stringify(skillSection.data)}`
   ].join("\n\n")
 
-  return [
+  const messages = [
     { role: "system" as const, content: systemMessage },
     { role: "user" as const, content: userMessage }
   ]
+
+  debugLog("Final Recommendation Input", messages)
+
+  return { messages, requiredComparisons: skillComparisons }
 }

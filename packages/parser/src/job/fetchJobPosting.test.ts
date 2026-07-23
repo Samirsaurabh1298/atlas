@@ -23,6 +23,36 @@ describe("fetchJobPosting", () => {
     expect(result.titleHint).toBe("Engineer")
   })
 
+  it("routes Workday URLs to the Workday provider", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          jobPostingInfo: { title: "Engineer", location: "Bengaluru", jobDescription: "<p>Do things.</p>" }
+        })
+      })
+    )
+
+    const result = await fetchJobPosting(
+      "https://acme.wd102.myworkdayjobs.com/en-US/Acme/details/Engineer_JR123"
+    )
+    expect(result.titleHint).toBe("Engineer")
+  })
+
+  it("routes Workable URLs to the Workable provider", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => `# Engineer\n\n> Acme · Remote · Full-time\n\n${"Job details go here. ".repeat(5)}`
+      })
+    )
+
+    const result = await fetchJobPosting("https://apply.workable.com/acme/j/ABC123")
+    expect(result.titleHint).toBe("Engineer")
+  })
+
   it("falls back to the generic HTML provider for anything else", async () => {
     vi.stubGlobal(
       "fetch",

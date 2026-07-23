@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { CandidateProfile, Job } from "@atlas/shared"
-import { matchSkills } from "./matchSkills"
+import { matchPreferredSkills, matchSkills } from "./matchSkills"
 
 function buildCandidateProfile(overrides: Partial<CandidateProfile> = {}): CandidateProfile {
   return {
@@ -42,6 +42,10 @@ function buildJob(requiredSkills: string[]): Job {
     benefits: [],
     industry: ""
   }
+}
+
+function buildJobWithPreferred(preferredSkills: string[]): Job {
+  return { ...buildJob([]), preferredSkills }
 }
 
 describe("matchSkills", () => {
@@ -116,5 +120,57 @@ describe("matchSkills", () => {
 
   it("returns an empty array when the job has no required skills", () => {
     expect(matchSkills(buildCandidateProfile(), buildJob([]))).toEqual([])
+  })
+
+  it("matches Git exactly when the candidate has it listed, regardless of which field it landed in", () => {
+    const profile = buildCandidateProfile({ secondaryTechnologies: ["Git"] })
+    const job = buildJob(["Git"])
+
+    expect(matchSkills(profile, job)).toEqual([{ skill: "Git", tier: "partial" }])
+  })
+
+  it("credits a tools-category skill (e.g. Git) toward weak-tier coverage even from a general field, not just a dedicated one", () => {
+    // Git lands in secondaryTechnologies (there's no dedicated "tools" field), and should still
+    // count as category coverage for an adjacent-but-not-exact required skill like GitHub Actions.
+    const profile = buildCandidateProfile({ secondaryTechnologies: ["Git"] })
+    const job = buildJob(["GitHub Actions"])
+
+    expect(matchSkills(profile, job)).toEqual([{ skill: "GitHub Actions", tier: "weak" }])
+  })
+
+  it("never drops a candidate's exact skill match just because it also appears in a job's combined-looking requirement", () => {
+    // Regression check for the "structured extraction placed the skill, matching honors it" chain —
+    // NestJS/Node.js/REST APIs in the primary pool, Git/CI-CD/Docker in the secondary pool.
+    const profile = buildCandidateProfile({
+      primaryTechnologies: ["Node.js"],
+      frameworks: ["NestJS"],
+      backendSkills: ["REST APIs"],
+      secondaryTechnologies: ["Git", "CI/CD", "Docker"]
+    })
+    const job = buildJob(["Node.js", "Express.js", "Git", "MongoDB"])
+
+    expect(matchSkills(profile, job)).toEqual([
+      { skill: "Node.js", tier: "strong" },
+      { skill: "Express.js", tier: "weak" },
+      { skill: "Git", tier: "partial" },
+      { skill: "MongoDB", tier: "missing" }
+    ])
+  })
+})
+
+describe("matchPreferredSkills", () => {
+  it("tiers the job's preferredSkills using the same rules as matchSkills, ignoring requiredSkills entirely", () => {
+    const profile = buildCandidateProfile({ primaryTechnologies: ["React"], cloud: ["AWS"] })
+    const job = buildJobWithPreferred(["React", "AWS", "GraphQL"])
+
+    expect(matchPreferredSkills(profile, job)).toEqual([
+      { skill: "React", tier: "strong" },
+      { skill: "AWS", tier: "partial" },
+      { skill: "GraphQL", tier: "missing" }
+    ])
+  })
+
+  it("returns an empty array when the job has no preferred skills", () => {
+    expect(matchPreferredSkills(buildCandidateProfile(), buildJobWithPreferred([]))).toEqual([])
   })
 })
