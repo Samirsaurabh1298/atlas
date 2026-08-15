@@ -11,6 +11,7 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@atlas/config": "*",
     "vitest": "^2.1.8"
   }
 }
