@@ -103,7 +103,7 @@ export default function AnalysisPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl bg-[radial-gradient(ellipse_at_top,_#f5f0fa_0%,_#faf9fb_50%,_#ffffff_100%)] px-4 py-6 sm:px-6 sm:py-8 dark:bg-none">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-10 bg-[radial-gradient(ellipse_at_top,_#f5f0fa_0%,_#faf9fb_50%,_#ffffff_100%)] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10 xl:px-12 dark:bg-none">
       <h1 className="sr-only">Opportunity Analysis</h1>
       <OpportunityAnalysisView analysis={state.analysis} />
     </main>

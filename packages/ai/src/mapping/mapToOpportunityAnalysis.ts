@@ -15,11 +15,14 @@ export interface MapToOpportunityAnalysisMeta {
   attemptCount: number
 }
 
+// `preparationIntelligence` is deliberately omitted from this return type — it's composed
+// afterward, in groqProvider.ts, once this function's output (missingSkills, interviewTopics,
+// transferableSkills, preparationRoadmap) and both new Sprint 5 Groq calls are all available.
 export function mapToOpportunityAnalysis(
   raw: RawRecommendation,
   input: OpportunityComparisonInput,
   meta: MapToOpportunityAnalysisMeta
-): OpportunityAnalysis {
+): Omit<OpportunityAnalysis, "preparationIntelligence"> {
   const recommendationValue: RecommendationValue = raw.recommendation === "Apply" ? "apply" : "skip"
 
   const confidenceBreakdown = calculateConfidence({

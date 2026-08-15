@@ -77,10 +77,12 @@ export async function extractJobPostingFromText(input: JobPageContentInput): Pro
     if (error instanceof Groq.APIConnectionTimeoutError) {
       throw new AnalysisError("AI_TIMEOUT")
     }
+    console.error("Job posting extraction failed (network/API error):", error)
     throw new AnalysisError("AI_PARSE_FAILURE")
   }
 
   if (!responseText) {
+    console.error("Job posting extraction returned an empty response.")
     throw new AnalysisError("AI_PARSE_FAILURE")
   }
 
@@ -88,11 +90,13 @@ export async function extractJobPostingFromText(input: JobPageContentInput): Pro
   try {
     parsedJson = JSON.parse(responseText)
   } catch {
+    console.error("Job posting extraction response was not valid JSON:", responseText.slice(0, 500))
     throw new AnalysisError("AI_PARSE_FAILURE")
   }
 
   const validated = RawJobExtractionSchema.safeParse(parsedJson)
   if (!validated.success) {
+    console.error("Job posting extraction response failed schema validation:", validated.error.issues)
     throw new AnalysisError("AI_PARSE_FAILURE")
   }
 

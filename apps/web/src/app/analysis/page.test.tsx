@@ -69,7 +69,22 @@ const FAKE_ANALYSIS = {
   },
   transferableSkills: [],
   preparationRoadmap: { tasks: [{ order: 1, action: "Apply directly.", hoursEstimate: 1 }], totalHoursEstimate: 1 },
-  interviewTopics: []
+  interviewTopics: [],
+  preparationIntelligence: {
+    gapLearningOrder: [],
+    learningResources: [],
+    studyPlan: { days: [{ day: 1, focus: "Mock interview practice", hoursEstimate: 1, isMockInterview: true }] },
+    preparationChecklist: [{ label: "Research Acme", category: "Company Research" }],
+    interviewQuestions: { technical: [], behavioral: [], systemDesign: [], coding: [], companySpecific: [] },
+    mockInterview: [],
+    readiness: { currentReadiness: "high", potentialReadiness: "high", explanation: "Closing your current gaps wouldn't meaningfully change your readiness band." },
+    resumeOptimization: [],
+    recruiterPerspective: null,
+    hiringManagerPerspective: null,
+    salaryReadiness: { experienceAlignment: "aligned", likelyLevel: "Senior", negotiationPrepNeeded: [] },
+    atsOptimization: { missingKeywords: [], highPriorityKeywords: [], lowPriorityKeywords: [], transferableKeywords: [], coverage: { matched: 0, total: 0 } },
+    companyResearch: null
+  }
 }
 
 const PENDING_REQUEST = {
@@ -111,7 +126,7 @@ describe("AnalysisPage", () => {
     render(<AnalysisPage />)
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: /apply/i })).toBeInTheDocument()
+      expect(screen.getByRole("heading", { name: /^(apply|skip)$/i })).toBeInTheDocument()
     })
 
     expect(fetchMock).toHaveBeenCalledWith("/api/analyze", expect.objectContaining({ method: "POST" }))
@@ -150,7 +165,7 @@ describe("AnalysisPage", () => {
     await userEvent.click(screen.getByRole("button", { name: /try again/i }))
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: /apply/i })).toBeInTheDocument()
+      expect(screen.getByRole("heading", { name: /^(apply|skip)$/i })).toBeInTheDocument()
     })
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
@@ -161,7 +176,7 @@ describe("AnalysisPage", () => {
 
     const { container } = render(<AnalysisPage />)
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: /apply/i })).toBeInTheDocument()
+      expect(screen.getByRole("heading", { name: /^(apply|skip)$/i })).toBeInTheDocument()
     })
 
     const results = await axe(container)

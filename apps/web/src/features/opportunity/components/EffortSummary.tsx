@@ -22,7 +22,7 @@ export function EffortSummary({ preparationEffort, prepTime, interviewRounds }: 
           </span>
           <span className="flex flex-col text-left">
             <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">{label}</span>
-            <span className="text-xs text-neutral-400">{sublabel}</span>
+            <span className="text-xs text-neutral-500">{sublabel}</span>
           </span>
         </li>
       ))}

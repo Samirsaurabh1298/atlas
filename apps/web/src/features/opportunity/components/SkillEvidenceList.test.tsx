@@ -37,16 +37,16 @@ describe("SkillEvidenceList", () => {
     expect(screen.getByText("No required skills were listed for this role.")).toBeInTheDocument()
   })
 
-  it("shows no 'View all' toggle when there are 8 or fewer skills", () => {
-    render(<SkillEvidenceList skillEvidence={buildSkills(8)} />)
-    expect(screen.getByText("Skill 8")).toBeInTheDocument()
+  it("shows no 'View all' toggle when there are 6 or fewer skills", () => {
+    render(<SkillEvidenceList skillEvidence={buildSkills(6)} />)
+    expect(screen.getByText("Skill 6")).toBeInTheDocument()
     expect(screen.queryByRole("button", { name: /view all skills/i })).not.toBeInTheDocument()
   })
 
-  it("shows only the first 8 skills plus a 'View all skills (N)' toggle when there are more than 8", () => {
+  it("shows only the first 6 skills plus a 'View all skills (N)' toggle when there are more than 6", () => {
     render(<SkillEvidenceList skillEvidence={buildSkills(12)} />)
-    expect(screen.getByText("Skill 8")).toBeInTheDocument()
-    expect(screen.queryByText("Skill 9")).not.toBeInTheDocument()
+    expect(screen.getByText("Skill 6")).toBeInTheDocument()
+    expect(screen.queryByText("Skill 7")).not.toBeInTheDocument()
     expect(screen.getByRole("button", { name: /view all skills \(12\)/i })).toBeInTheDocument()
   })
 
@@ -58,5 +58,26 @@ describe("SkillEvidenceList", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /show fewer skills/i }))
     expect(screen.queryByText("Skill 12")).not.toBeInTheDocument()
+  })
+
+  it("shows the strongest matches first when truncated, so the initial view leads with the best evidence", () => {
+    render(
+      <SkillEvidenceList
+        skillEvidence={[
+          { skill: "MongoDB", tier: "missing", evidence: null, sourceField: null },
+          { skill: "Node.js", tier: "strong", evidence: "Node.js", sourceField: "primaryTechnologies" },
+          { skill: "GraphQL", tier: "weak", evidence: "REST APIs", sourceField: "backendSkills" },
+          { skill: "TypeScript", tier: "strong", evidence: "TypeScript", sourceField: "primaryTechnologies" }
+        ]}
+      />
+    )
+    const order = screen.getAllByRole("listitem").map((item) => item.textContent)
+    const nodeIndex = order.findIndex((text) => text?.includes("Node.js"))
+    const tsIndex = order.findIndex((text) => text?.includes("TypeScript"))
+    const graphqlIndex = order.findIndex((text) => text?.includes("GraphQL"))
+    const mongoIndex = order.findIndex((text) => text?.includes("MongoDB"))
+
+    expect(Math.max(nodeIndex, tsIndex)).toBeLessThan(graphqlIndex)
+    expect(graphqlIndex).toBeLessThan(mongoIndex)
   })
 })

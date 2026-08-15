@@ -4,6 +4,7 @@ import type { Company } from "./Company"
 import type { ConfidenceBreakdown } from "./Confidence"
 import type { InterviewTopicPrediction } from "./InterviewTopicPrediction"
 import type { Job } from "./Job"
+import type { PreparationIntelligence } from "./PreparationIntelligence"
 import type { PreparationRoadmap } from "./PreparationRoadmap"
 import type { Resume } from "./Resume"
 import type { Recommendation } from "./Recommendation"
@@ -39,6 +40,7 @@ export interface OpportunityAnalysis {
   transferableSkills: TransferableSkill[]
   preparationRoadmap: PreparationRoadmap
   interviewTopics: InterviewTopicPrediction[]
+  preparationIntelligence: PreparationIntelligence
 }
 
 export interface OpportunityComparisonInput {

@@ -19,8 +19,8 @@ describe("InterviewTopicsPrediction", () => {
     expect(screen.getByLabelText("3 out of 5 likelihood")).toBeInTheDocument()
   })
 
-  it("shows a fallback message when there are no predicted topics", () => {
-    render(<InterviewTopicsPrediction interviewTopics={[]} />)
-    expect(screen.getByText("No interview topics could be predicted for this role.")).toBeInTheDocument()
+  it("renders nothing when there are no predicted topics", () => {
+    const { container } = render(<InterviewTopicsPrediction interviewTopics={[]} />)
+    expect(container).toBeEmptyDOMElement()
   })
 })

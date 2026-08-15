@@ -98,10 +98,12 @@ export async function extractCandidateProfileFromResume(resume: Resume): Promise
     if (error instanceof Groq.APIConnectionTimeoutError) {
       throw new AnalysisError("AI_TIMEOUT")
     }
+    console.error("Candidate profile extraction failed (network/API error):", error)
     throw new AnalysisError("AI_PARSE_FAILURE")
   }
 
   if (!responseText) {
+    console.error("Candidate profile extraction returned an empty response.")
     throw new AnalysisError("AI_PARSE_FAILURE")
   }
 
@@ -109,11 +111,13 @@ export async function extractCandidateProfileFromResume(resume: Resume): Promise
   try {
     parsedJson = JSON.parse(responseText)
   } catch {
+    console.error("Candidate profile extraction response was not valid JSON:", responseText.slice(0, 500))
     throw new AnalysisError("AI_PARSE_FAILURE")
   }
 
   const validated = RawCandidateProfileSchema.safeParse(parsedJson)
   if (!validated.success) {
+    console.error("Candidate profile extraction response failed schema validation:", validated.error.issues)
     throw new AnalysisError("AI_PARSE_FAILURE")
   }
 

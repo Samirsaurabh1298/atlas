@@ -16,13 +16,13 @@ describe("RecommendationBanner", () => {
     expect(screen.getByText("High Confidence")).toBeInTheDocument()
     expect(screen.getByText(/apple/i)).toBeInTheDocument()
     expect(screen.getByText(/senior backend engineer/i)).toBeInTheDocument()
-    expect(screen.getByText("Strong Match")).toBeInTheDocument()
-    expect(screen.getByText("Strong match")).toBeInTheDocument()
-    expect(screen.getByText("for your background")).toBeInTheDocument()
+    // "Strong Match" appears twice: once in the fit badge, once as the eyebrow above the recommendation phrase.
+    expect(screen.getAllByText("Strong Match").length).toBe(2)
+    expect(screen.getByText("Strongly consider applying")).toBeInTheDocument()
     expect(screen.getByText("Strong technical overlap.")).toBeInTheDocument()
   })
 
-  it("shows the Skip recommendation", () => {
+  it("shows the Skip recommendation with a fit-appropriate phrase", () => {
     render(
       <RecommendationBanner
         recommendation={{ value: "skip", confidence: "medium", reasoning: "Not enough overlap." }}
@@ -32,5 +32,18 @@ describe("RecommendationBanner", () => {
       />
     )
     expect(screen.getByRole("heading", { name: /skip/i })).toBeInTheDocument()
+    expect(screen.getByText("Not recommended for this role")).toBeInTheDocument()
+  })
+
+  it("derives the recommendation phrase from both the verdict and the match tier, never a fixed string", () => {
+    render(
+      <RecommendationBanner
+        recommendation={{ value: "apply", confidence: "high", reasoning: "x" }}
+        company="Acme"
+        jobTitle="Engineer"
+        overallFit="moderate"
+      />
+    )
+    expect(screen.getByText("Worth applying — with preparation")).toBeInTheDocument()
   })
 })

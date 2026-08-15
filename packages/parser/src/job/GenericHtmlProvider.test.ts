@@ -65,4 +65,28 @@ describe("genericHtmlProvider", () => {
       { code: "UNSUPPORTED_JOB_SITE" }
     )
   })
+
+  it("throws UNSUPPORTED_JOB_SITE when the page is a 200 'no longer available' placeholder", async () => {
+    // Real response body from jobs.ebayinc.com, fetched for a job that was confirmed (by viewing it
+    // in a real browser) to still be live — this exact placeholder comes back for EVERY job on that
+    // site via plain HTTP, since real content only loads client-side after JS executes. It's
+    // evidence the site can't be read this way, not that the posting is actually gone — so this
+    // must map to UNSUPPORTED_JOB_SITE, never a claim of expiration we can't actually verify.
+    const html =
+      "<html><body>This job listing is no longer available, but we have many more. " +
+      "Jobs by Location Search by Location Jobs by Category Search by Category 57d5f51e12bb4b939e47b68dd211b8c6</body></html>"
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, text: async () => html }))
+
+    await expect(genericHtmlProvider.fetchJobPosting(new URL("https://example.com/careers/123"))).rejects.toMatchObject(
+      { code: "UNSUPPORTED_JOB_SITE" }
+    )
+  })
+
+  it("does not flag a real, lengthy job description that happens to mention unrelated 'closed' wording later on", async () => {
+    const html = `<html><body>${"We are hiring a Senior Engineer for our growing platform team. ".repeat(10)}Note: applications for a prior cohort are now closed.</body></html>`
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, text: async () => html }))
+
+    const result = await genericHtmlProvider.fetchJobPosting(new URL("https://example.com/careers/123"))
+    expect(result.text).toContain("Senior Engineer")
+  })
 })
